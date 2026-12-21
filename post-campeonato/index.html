@@ -54,6 +54,10 @@
       <label for="fundoArquivo">Ou envie a sua imagem de fundo</label><br>
       <input id="fundoArquivo" type="file" accept="image/*">
     </p>
+    <p><label for="fundoTamanho">Tamanho do fundo</label><br><input id="fundoTamanho" type="range" min="50" max="200" value="100"></p>
+    <p><label for="fundoX">Deslizar fundo para os lados</label><br><input id="fundoX" type="range" min="-300" max="300" value="0"></p>
+    <p><label for="fundoY">Deslizar fundo para cima e para baixo</label><br><input id="fundoY" type="range" min="-300" max="300" value="0"></p>
+    
   </section>
 
   <section style="border:none" id="sec-bordas" hidden>
@@ -82,7 +86,11 @@
         <option value="nenhuma">Sem borda</option>
       </select>
     </p>
-  </section>
+    <p><label for="bordaTopoTamanho">Tamanho da borda de cima</label><br><input id="bordaTopoTamanho" type="range" min="0" max="300" value="150"></p>
+    <p><label for="bordaTopoY">Deslizar borda de cima</label><br><input id="bordaTopoY" type="range" min="-100" max="200" value="0"></p>
+    <p><label for="bordaBaixoTamanho">Tamanho da borda de baixo</label><br><input id="bordaBaixoTamanho" type="range" min="0" max="300" value="175"></p>
+    <p><label for="bordaBaixoY">Deslizar borda de baixo</label><br><input id="bordaBaixoY" type="range" min="-200" max="100" value="0"></p>
+    </section>
 
   <section style="border:none" id="sec-logos" hidden>
     <h2>Logos do topo</h2>
@@ -118,7 +126,13 @@
       <label for="logoDireitaArquivo">Ou envie a logo da sua loja (direita)</label><br>
       <input id="logoDireitaArquivo" type="file" accept="image/*">
     </p>
-  </section>
+    <p><label for="logoEsquerdaTamanho">Tamanho da logo da esquerda</label><br><input id="logoEsquerdaTamanho" type="range" min="30" max="250" value="100"></p>
+    <p><label for="logoEsquerdaX">Mover logo da esquerda para os lados</label><br><input id="logoEsquerdaX" type="range" min="-100" max="300" value="0"></p>
+    <p><label for="logoEsquerdaY">Mover logo da esquerda para cima e para baixo</label><br><input id="logoEsquerdaY" type="range" min="-50" max="300" value="0"></p>
+    <p><label for="logoDireitaTamanho">Tamanho da logo da direita</label><br><input id="logoDireitaTamanho" type="range" min="30" max="250" value="100"></p>
+    <p><label for="logoDireitaX">Mover logo da direita para os lados</label><br><input id="logoDireitaX" type="range" min="-300" max="100" value="0"></p>
+    <p><label for="logoDireitaY">Mover logo da direita para cima e para baixo</label><br><input id="logoDireitaY" type="range" min="-50" max="300" value="0"></p>
+      </section>
 
   <section style="border:none" id="sec-titulo" hidden>
     <h2>Título</h2>
@@ -143,6 +157,9 @@
       <input id="cor-titulo" type="color" value="#ffffff"></p>
     <p><label for="tamanho-titulo">Tamanho do texto</label><br>
       <input id="tamanho-titulo" type="range" min="24" max="80" value="52"></p>
+    <p><label for="moverX-titulo">Mover texto para os lados</label><br><input id="moverX-titulo" type="range" min="-400" max="400" value="0"></p>
+    <p><label for="moverY-titulo">Mover texto para cima e para baixo</label><br><input id="moverY-titulo" type="range" min="-300" max="300" value="0"></p>
+    
     <p><label><input id="contorno-titulo" type="checkbox" checked> Contorno no texto</label></p>
     <p><label for="corContorno-titulo">Cor do contorno</label><br>
       <input id="corContorno-titulo" type="color" value="#000000"></p>
@@ -172,6 +189,9 @@ Inscrição na loja ou pelo direct</textarea></p>
       <input id="cor-info" type="color" value="#ffffff"></p>
     <p><label for="tamanho-info">Tamanho do texto</label><br>
       <input id="tamanho-info" type="range" min="24" max="80" value="38"></p>
+    <p><label for="moverX-info">Mover texto para os lados</label><br><input id="moverX-info" type="range" min="-400" max="400" value="0"></p>
+    <p><label for="moverY-info">Mover texto para cima e para baixo</label><br><input id="moverY-info" type="range" min="-300" max="300" value="0"></p>
+    
     <p><label><input id="contorno-info" type="checkbox" checked> Contorno no texto</label></p>
     <p><label for="corContorno-info">Cor do contorno</label><br>
       <input id="corContorno-info" type="color" value="#000000"></p>
@@ -200,6 +220,9 @@ para o top 4</textarea></p>
       <input id="cor-destaque" type="color" value="#ffffff"></p>
     <p><label for="tamanho-destaque">Tamanho do texto</label><br>
       <input id="tamanho-destaque" type="range" min="24" max="80" value="38"></p>
+    <p><label for="moverX-destaque">Mover texto para os lados</label><br><input id="moverX-destaque" type="range" min="-400" max="400" value="0"></p>
+    <p><label for="moverY-destaque">Mover texto para cima e para baixo</label><br><input id="moverY-destaque" type="range" min="-300" max="300" value="0"></p>
+    
     <p><label><input id="contorno-destaque" type="checkbox" checked> Contorno no texto</label></p>
     <p><label for="corContorno-destaque">Cor do contorno</label><br>
       <input id="corContorno-destaque" type="color" value="#000000"></p>
@@ -254,9 +277,10 @@ function imagem(src) {
 }
 
 function cobrir(img, x, y, w, h) {
-  const escala = Math.max(w / img.width, h / img.height);
+  const escala = Math.max(w / img.width, h / img.height) * (Number(valor("fundoTamanho")) / 100);
   const dw = img.width * escala, dh = img.height * escala;
-  ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+  ctx.drawImage(img, x + (w - dw) / 2 + Number(valor("fundoX")),
+    y + (h - dh) / 2 + Number(valor("fundoY")), dw, dh);
 }
 
 function conter(img, x, y, w, h) {
@@ -271,7 +295,7 @@ function conter(img, x, y, w, h) {
 function bordaCurva(cor, emCima) {
   if (cor === "nenhuma") return;
   const par = cores[cor] || cores.azul;
-  const altura = emCima ? ALTURA_CIMA : ALTURA_BAIXO;
+  const altura = (emCima ? Number(valor("bordaTopoTamanho")) : Number(valor("bordaBaixoTamanho"))) + (emCima ? Number(valor("bordaTopoY")) : -Number(valor("bordaBaixoY")));
   const g = emCima
     ? ctx.createLinearGradient(0, altura, 0, 0)
     : ctx.createLinearGradient(0, H - altura, 0, H);
@@ -310,7 +334,8 @@ function quebrar(texto, larguraMax) {
 
 function desenharTexto(texto, x, y, largura, negrito, id) {
   const alinhamento = valor("alinhamento-" + id);
-  const xTexto = alinhamento === "left" ? x : alinhamento === "right" ? x + largura : x + largura / 2;
+  const xTexto = (alinhamento === "left" ? x : alinhamento === "right" ? x + largura : x + largura / 2) + Number(valor("moverX-" + id));
+  y = y + Number(valor("moverY-" + id));
   const tamanho = Number(valor("tamanho-" + id));
   ctx.save();
   ctx.fillStyle = valor("cor-" + id);
@@ -342,9 +367,9 @@ function desenhar() {
   bordaCurva(valor("corBaixo"), false);
 
   const esquerda = enviadas.logoEsquerda || imagem(valor("logoEsquerda"));
-  if (esquerda) conter(esquerda, 30, 18, 225, 115);
+  if (esquerda) conter(esquerda, 30 + Number(valor("logoEsquerdaX")), 18 + Number(valor("logoEsquerdaY")), 225 * Number(valor("logoEsquerdaTamanho")) / 100, 115 * Number(valor("logoEsquerdaTamanho")) / 100);
   const direita = enviadas.logoDireita || imagem(valor("logoDireita"));
-  if (direita) conter(direita, W - 255, 18, 225, 115);
+  if (direita) conter(direita, W - 255 + Number(valor("logoDireitaX")), 18 + Number(valor("logoDireitaY")), 225 * Number(valor("logoDireitaTamanho")) / 100, 115 * Number(valor("logoDireitaTamanho")) / 100);
 
   desenharTexto(valor("titulo"), 60, 48, W - 120, true, "titulo");
 
@@ -431,11 +456,14 @@ ligarArquivo("fundoArquivo", "fundo");
 ligarArquivo("logoEsquerdaArquivo", "logoEsquerda");
 ligarArquivo("logoDireitaArquivo", "logoDireita");
 
-for (const id of ["fundo", "corTopo", "corBaixo", "logoEsquerda", "logoDireita",
+for (const id of ["fundo", "fundoTamanho", "fundoX", "fundoY",
+  "corTopo", "corBaixo", "bordaTopoTamanho", "bordaTopoY", "bordaBaixoTamanho", "bordaBaixoY",
+  "logoEsquerda", "logoDireita", "logoEsquerdaTamanho", "logoEsquerdaX", "logoEsquerdaY",
+  "logoDireitaTamanho", "logoDireitaX", "logoDireitaY",
   "titulo", "textoEsquerda", "textoDireita",
-  "alinhamento-titulo", "cor-titulo", "tamanho-titulo", "contorno-titulo", "corContorno-titulo",
-  "alinhamento-info", "cor-info", "tamanho-info", "contorno-info", "corContorno-info",
-  "alinhamento-destaque", "cor-destaque", "tamanho-destaque", "contorno-destaque", "corContorno-destaque"]) {
+  "alinhamento-titulo", "cor-titulo", "tamanho-titulo", "moverX-titulo", "moverY-titulo", "contorno-titulo", "corContorno-titulo",
+  "alinhamento-info", "cor-info", "tamanho-info", "moverX-info", "moverY-info", "contorno-info", "corContorno-info",
+  "alinhamento-destaque", "cor-destaque", "tamanho-destaque", "moverX-destaque", "moverY-destaque", "contorno-destaque", "corContorno-destaque"]) {
   document.getElementById(id).addEventListener("input", desenhar);
 }
 
