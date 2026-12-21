@@ -128,6 +128,20 @@ Inscrição na loja ou pelo direct</textarea>
 para o top 4</textarea>
     </p>
     <p>
+      <label for="fonte">Fonte (Fontshare)</label><br>
+      <select id="fonte">
+        <option value="clash-display|Clash Display">Clash Display</option>
+        <option value="satoshi|Satoshi">Satoshi</option>
+        <option value="cabinet-grotesk|Cabinet Grotesk">Cabinet Grotesk</option>
+        <option value="general-sans|General Sans">General Sans</option>
+        <option value="zodiak|Zodiak">Zodiak</option>
+      </select>
+    </p>
+    <p>
+      <label for="fonteArquivo">Ou envie a sua fonte (.ttf, .otf, .woff, .woff2)</label><br>
+      <input id="fonteArquivo" type="file" accept=".ttf,.otf,.woff,.woff2,font/*">
+    </p>
+    <p>
       <label for="corTexto">Cor do texto</label><br>
       <input id="corTexto" type="color" value="#ffffff">
     </p>
@@ -174,6 +188,7 @@ const cores = {
   verde: ["#6bffb0", "#0d7a3f"]
 };
 
+let familiaAtual = "Clash Display";
 const carregadas = {};
 const enviadas = {};
 
@@ -251,7 +266,7 @@ function desenharTexto(texto, x, y, largura, alinhamento, tamanho, negrito) {
   ctx.fillStyle = valor("corTexto");
   ctx.shadowColor = "rgba(0,0,0,0.45)";
   ctx.shadowBlur = 6;
-  ctx.font = (negrito ? "bold " : "") + tamanho + "px system-ui, sans-serif";
+  ctx.font = (negrito ? "bold " : "") + tamanho + "px '" + familiaAtual + "', system-ui, sans-serif";
   ctx.textAlign = alinhamento;
   ctx.textBaseline = "top";
   quebrar(texto, largura).forEach((linha, i) => {
@@ -303,6 +318,49 @@ function ligarArquivo(id, chave) {
   });
 }
 
+async function carregarFonteFontshare() {
+  const [slug, nome] = valor("fonte").split("|");
+  const link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.href = "https://api.fontshare.com/v2/css?f[]=" + slug + "@400,700&display=swap";
+  document.head.appendChild(link);
+  familiaAtual = nome;
+  try {
+    await document.fonts.load("700 52px '" + nome + "'");
+    await document.fonts.load("400 38px '" + nome + "'");
+  } catch (e) { /* usa a fonte reserva */ }
+  desenhar();
+}
+
+async function carregarCatalogoFontshare() {
+  try {
+    const resposta = await fetch("https://api.fontshare.com/v2/fonts?limit=200");
+    const dados = await resposta.json();
+    const seletor = document.getElementById("fonte");
+    const atual = seletor.value;
+    seletor.innerHTML = "";
+    for (const fonte of dados.fonts) {
+      const opcao = document.createElement("option");
+      opcao.value = fonte.slug + "|" + fonte.name;
+      opcao.textContent = fonte.name;
+      seletor.appendChild(opcao);
+    }
+    seletor.value = atual;
+  } catch (e) { /* mantém as fontes iniciais */ }
+}
+
+document.getElementById("fonte").addEventListener("change", carregarFonteFontshare);
+document.getElementById("fonteArquivo").addEventListener("change", async (evento) => {
+  const arquivo = evento.target.files[0];
+  if (!arquivo) return;
+  const nome = "FonteEnviada";
+  const fonte = new FontFace(nome, await arquivo.arrayBuffer());
+  await fonte.load();
+  document.fonts.add(fonte);
+  familiaAtual = nome;
+  desenhar();
+});
+
 ligarArquivo("fundoArquivo", "fundo");
 ligarArquivo("logoEsquerdaArquivo", "logoEsquerda");
 ligarArquivo("logoDireitaArquivo", "logoDireita");
@@ -327,6 +385,8 @@ document.getElementById("baixar").addEventListener("click", () => {
   a.click();
 });
 
+carregarCatalogoFontshare();
+carregarFonteFontshare();
 desenhar();
 </script>
 </body>
