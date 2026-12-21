@@ -74,6 +74,8 @@
         <option value="nenhuma">Sem borda</option>
       </select>
     </p>
+    <p><label for="bordaTopoTamanho">Tamanho da borda de cima</label><br><input id="bordaTopoTamanho" type="range" min="0" max="300" value="150"></p>
+    <p><label for="bordaTopoY">Deslizar borda de cima</label><br><input id="bordaTopoY" type="range" min="-100" max="200" value="0"></p>
     <p>
       <label for="corBaixo">Cor da borda de baixo</label><br>
       <select id="corBaixo">
@@ -86,11 +88,9 @@
         <option value="nenhuma">Sem borda</option>
       </select>
     </p>
-    <p><label for="bordaTopoTamanho">Tamanho da borda de cima</label><br><input id="bordaTopoTamanho" type="range" min="0" max="300" value="150"></p>
-    <p><label for="bordaTopoY">Deslizar borda de cima</label><br><input id="bordaTopoY" type="range" min="-100" max="200" value="0"></p>
     <p><label for="bordaBaixoTamanho">Tamanho da borda de baixo</label><br><input id="bordaBaixoTamanho" type="range" min="0" max="300" value="175"></p>
     <p><label for="bordaBaixoY">Deslizar borda de baixo</label><br><input id="bordaBaixoY" type="range" min="-200" max="100" value="0"></p>
-    </section>
+</section>
 
   <section style="border:none" id="sec-logos" hidden>
     <h2>Logos do topo</h2>
@@ -110,6 +110,9 @@
       <label for="logoEsquerdaArquivo">Ou envie a logo da sua loja (esquerda)</label><br>
       <input id="logoEsquerdaArquivo" type="file" accept="image/*">
     </p>
+    <p><label for="logoEsquerdaTamanho">Tamanho da logo da esquerda</label><br><input id="logoEsquerdaTamanho" type="range" min="30" max="250" value="100"></p>
+    <p><label for="logoEsquerdaX">Mover logo da esquerda para os lados</label><br><input id="logoEsquerdaX" type="range" min="-100" max="300" value="0"></p>
+    <p><label for="logoEsquerdaY">Mover logo da esquerda para cima e para baixo</label><br><input id="logoEsquerdaY" type="range" min="-50" max="300" value="0"></p>
     <p>
       <label for="logoDireita">Logo do canto superior direito</label><br>
       <select id="logoDireita">
@@ -126,17 +129,14 @@
       <label for="logoDireitaArquivo">Ou envie a logo da sua loja (direita)</label><br>
       <input id="logoDireitaArquivo" type="file" accept="image/*">
     </p>
-    <p><label for="logoEsquerdaTamanho">Tamanho da logo da esquerda</label><br><input id="logoEsquerdaTamanho" type="range" min="30" max="250" value="100"></p>
-    <p><label for="logoEsquerdaX">Mover logo da esquerda para os lados</label><br><input id="logoEsquerdaX" type="range" min="-100" max="300" value="0"></p>
-    <p><label for="logoEsquerdaY">Mover logo da esquerda para cima e para baixo</label><br><input id="logoEsquerdaY" type="range" min="-50" max="300" value="0"></p>
     <p><label for="logoDireitaTamanho">Tamanho da logo da direita</label><br><input id="logoDireitaTamanho" type="range" min="30" max="250" value="100"></p>
     <p><label for="logoDireitaX">Mover logo da direita para os lados</label><br><input id="logoDireitaX" type="range" min="-300" max="100" value="0"></p>
     <p><label for="logoDireitaY">Mover logo da direita para cima e para baixo</label><br><input id="logoDireitaY" type="range" min="-50" max="300" value="0"></p>
-      </section>
+</section>
 
   <section style="border:none" id="sec-titulo" hidden>
     <h2>Título</h2>
-    <p><label for="titulo">Texto</label><br><input id="titulo" type="text" value="Campeonato da loja"></p>
+    <p><label for="titulo">Texto</label><br><textarea id="titulo" rows="2">Campeonato da loja</textarea></p>
     <p><label for="fonte-titulo">Fonte (Fontshare)</label><br>
       <select id="fonte-titulo" class="fonte-seletor">
         <option value="clash-display|Clash Display">Clash Display</option>
@@ -158,7 +158,7 @@
     <p><label for="tamanho-titulo">Tamanho do texto</label><br>
       <input id="tamanho-titulo" type="range" min="24" max="80" value="52"></p>
     <p><label for="moverX-titulo">Mover texto para os lados</label><br><input id="moverX-titulo" type="range" min="-400" max="400" value="0"></p>
-    <p><label for="moverY-titulo">Mover texto para cima e para baixo</label><br><input id="moverY-titulo" type="range" min="-300" max="300" value="0"></p>
+    <p><label for="moverY-titulo">Mover texto para cima e para baixo</label><br><input id="moverY-titulo" type="range" min="-40" max="300" value="0"></p>
     
     <p><label><input id="contorno-titulo" type="checkbox" checked> Contorno no texto</label></p>
     <p><label for="corContorno-titulo">Cor do contorno</label><br>
@@ -376,11 +376,9 @@ function desenhar() {
   const margem = 60;
   const larguraUtil = W - margem * 2;
   const y = H - ALTURA_BAIXO + 8;
-  const deslocInfo = valor("alinhamento-info") === "left" ? 0 : -35;
-  const deslocDestaque = valor("alinhamento-destaque") === "right" ? 0 : 35;
-  desenharTexto(valor("textoEsquerda"), margem + deslocInfo, y,
+  desenharTexto(valor("textoEsquerda"), margem, y,
     larguraUtil * 0.7 - 25, false, "info");
-  desenharTexto(valor("textoDireita"), margem + larguraUtil * 0.7 + deslocDestaque, y,
+  desenharTexto(valor("textoDireita"), margem + larguraUtil * 0.7, y,
     larguraUtil * 0.3, true, "destaque");
 }
 
