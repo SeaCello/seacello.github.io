@@ -127,16 +127,19 @@
       </select></p>
     <p><label for="fonteArquivo-titulo">Ou envie a sua fonte</label><br>
       <input id="fonteArquivo-titulo" type="file" accept=".ttf,.otf,.woff,.woff2,font/*"></p>
+    <p><label for="alinhamento-titulo">Alinhamento</label><br>
+      <select id="alinhamento-titulo">
+        <option value="left">Esquerda</option>
+        <option value="center" selected>Centro</option>
+        <option value="right">Direita</option>
+      </select></p>
     <p><label for="cor-titulo">Cor do texto</label><br>
       <input id="cor-titulo" type="color" value="#ffffff"></p>
     <p><label for="tamanho-titulo">Tamanho do texto</label><br>
       <input id="tamanho-titulo" type="range" min="24" max="80" value="52"></p>
     <p><label><input id="contorno-titulo" type="checkbox" checked> Contorno no texto</label></p>
     <p><label for="corContorno-titulo">Cor do contorno</label><br>
-      <select id="corContorno-titulo">
-        <option value="#000000">Preto</option>
-        <option value="#ffffff">Branco</option>
-      </select></p>
+      <input id="corContorno-titulo" type="color" value="#000000"></p>
   </section>
   <section style="border:none" id="sec-info" hidden>
     <h2>Informação</h2>
@@ -153,16 +156,19 @@ Inscrição na loja ou pelo direct</textarea></p>
       </select></p>
     <p><label for="fonteArquivo-info">Ou envie a sua fonte</label><br>
       <input id="fonteArquivo-info" type="file" accept=".ttf,.otf,.woff,.woff2,font/*"></p>
+    <p><label for="alinhamento-info">Alinhamento</label><br>
+      <select id="alinhamento-info">
+        <option value="left">Esquerda</option>
+        <option value="center">Centro</option>
+        <option value="right">Direita</option>
+      </select></p>
     <p><label for="cor-info">Cor do texto</label><br>
       <input id="cor-info" type="color" value="#ffffff"></p>
     <p><label for="tamanho-info">Tamanho do texto</label><br>
       <input id="tamanho-info" type="range" min="24" max="80" value="38"></p>
     <p><label><input id="contorno-info" type="checkbox" checked> Contorno no texto</label></p>
     <p><label for="corContorno-info">Cor do contorno</label><br>
-      <select id="corContorno-info">
-        <option value="#000000">Preto</option>
-        <option value="#ffffff">Branco</option>
-      </select></p>
+      <input id="corContorno-info" type="color" value="#000000"></p>
   </section>
   <section style="border:none" id="sec-destaque" hidden>
     <h2>Destaque</h2>
@@ -178,16 +184,19 @@ para o top 4</textarea></p>
       </select></p>
     <p><label for="fonteArquivo-destaque">Ou envie a sua fonte</label><br>
       <input id="fonteArquivo-destaque" type="file" accept=".ttf,.otf,.woff,.woff2,font/*"></p>
+    <p><label for="alinhamento-destaque">Alinhamento</label><br>
+      <select id="alinhamento-destaque">
+        <option value="left">Esquerda</option>
+        <option value="center">Centro</option>
+        <option value="right" selected>Direita</option>
+      </select></p>
     <p><label for="cor-destaque">Cor do texto</label><br>
       <input id="cor-destaque" type="color" value="#ffffff"></p>
     <p><label for="tamanho-destaque">Tamanho do texto</label><br>
       <input id="tamanho-destaque" type="range" min="24" max="80" value="38"></p>
     <p><label><input id="contorno-destaque" type="checkbox" checked> Contorno no texto</label></p>
     <p><label for="corContorno-destaque">Cor do contorno</label><br>
-      <select id="corContorno-destaque">
-        <option value="#000000">Preto</option>
-        <option value="#ffffff">Branco</option>
-      </select></p>
+      <input id="corContorno-destaque" type="color" value="#000000"></p>
   </section>
   </div>
   <section style="border:none;position:sticky;top:1rem">
@@ -293,7 +302,9 @@ function quebrar(texto, larguraMax) {
   return linhas;
 }
 
-function desenharTexto(texto, x, y, largura, alinhamento, negrito, id) {
+function desenharTexto(texto, x, y, largura, negrito, id) {
+  const alinhamento = valor("alinhamento-" + id);
+  const xTexto = alinhamento === "left" ? x : alinhamento === "right" ? x + largura : x + largura / 2;
   const tamanho = Number(valor("tamanho-" + id));
   ctx.save();
   ctx.fillStyle = valor("cor-" + id);
@@ -307,9 +318,9 @@ function desenharTexto(texto, x, y, largura, alinhamento, negrito, id) {
       ctx.strokeStyle = valor("corContorno-" + id);
       ctx.lineWidth = Math.max(3, tamanho / 9);
       ctx.lineJoin = "round";
-      ctx.strokeText(linha, x, y + i * tamanho * 1.3);
+      ctx.strokeText(linha, xTexto, y + i * tamanho * 1.3);
     }
-    ctx.fillText(linha, x, y + i * tamanho * 1.3);
+    ctx.fillText(linha, xTexto, y + i * tamanho * 1.3);
   });
   ctx.restore();
 }
@@ -329,15 +340,15 @@ function desenhar() {
   const direita = enviadas.logoDireita || imagem(valor("logoDireita"));
   if (direita) conter(direita, W - 255, 18, 225, 115);
 
-  desenharTexto(valor("titulo"), W / 2, 48, 500, "center", true, "titulo");
+  desenharTexto(valor("titulo"), 60, 48, W - 120, true, "titulo");
 
   const margem = 60;
   const larguraUtil = W - margem * 2;
   const y = H - ALTURA_BAIXO + 8;
   desenharTexto(valor("textoEsquerda"), margem, y,
-    larguraUtil * 0.7 - 25, "left", false, "info");
-  desenharTexto(valor("textoDireita"), W - margem, y,
-    larguraUtil * 0.3 - 10, "right", true, "destaque");
+    larguraUtil * 0.7 - 25, false, "info");
+  desenharTexto(valor("textoDireita"), margem + larguraUtil * 0.7, y,
+    larguraUtil * 0.3, true, "destaque");
 }
 
 function ligarArquivo(id, chave) {
@@ -414,9 +425,9 @@ ligarArquivo("logoDireitaArquivo", "logoDireita");
 
 for (const id of ["fundo", "corTopo", "corBaixo", "logoEsquerda", "logoDireita",
   "titulo", "textoEsquerda", "textoDireita",
-  "cor-titulo", "tamanho-titulo", "contorno-titulo", "corContorno-titulo",
-  "cor-info", "tamanho-info", "contorno-info", "corContorno-info",
-  "cor-destaque", "tamanho-destaque", "contorno-destaque", "corContorno-destaque"]) {
+  "alinhamento-titulo", "cor-titulo", "tamanho-titulo", "contorno-titulo", "corContorno-titulo",
+  "alinhamento-info", "cor-info", "tamanho-info", "contorno-info", "corContorno-info",
+  "alinhamento-destaque", "cor-destaque", "tamanho-destaque", "contorno-destaque", "corContorno-destaque"]) {
   document.getElementById(id).addEventListener("input", desenhar);
 }
 
