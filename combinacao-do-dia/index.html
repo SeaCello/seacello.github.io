@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combinação do dia — Cello</title>
+<meta name="description" content="Uma combinação de terno por dia, no sistema dos 5 ternos e 75 combinações popularizado por Steve Harvey.">
+<link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="../">Cello</a>
+    <a href="./" aria-current="page">Combinação do dia</a>
+  </nav>
+  <h1>Combinação do dia</h1>
+  <p>Cinco ternos, três camisas, setenta e cinco combinações — o sistema popularizado por Steve Harvey.
+  Todo dia esta página mostra uma combinação diferente, sem repetir até fechar o ciclo de 75 dias.</p>
+</header>
+
+<main>
+  <article>
+    <h2 id="dateLabel"></h2>
+    <p id="comboNum"></p>
+
+    <figure>
+      <svg width="240" height="340" viewBox="0 0 240 340" role="img" aria-label="Desenho do terno nas cores da combinação">
+        <path id="svgPants" d="M78 190 L162 190 L170 322 L136 322 L120 232 L104 322 L70 322 Z" fill="#333"/>
+        <path id="svgShirt" d="M96 62 L144 62 L138 196 L102 196 Z" fill="#fff"/>
+        <path id="svgTie" d="M114 64 L126 64 L124 82 L129 150 L120 168 L111 150 L116 82 Z" fill="#7a1f2b"/>
+        <path id="svgJacketL" d="M96 54 L62 74 L54 200 L104 200 L102 96 L88 78 Z" fill="#222"/>
+        <path id="svgJacketR" d="M144 54 L178 74 L186 200 L136 200 L138 96 L152 78 Z" fill="#222"/>
+        <path d="M96 54 L102 96 L88 78 Z" fill="rgba(255,255,255,.14)"/>
+        <path d="M144 54 L138 96 L152 78 Z" fill="rgba(255,255,255,.14)"/>
+        <circle cx="120" cy="34" r="22" fill="#c99b76"/>
+        <ellipse cx="86" cy="330" rx="20" ry="7" fill="#14100c"/>
+        <ellipse cx="154" cy="330" rx="20" ry="7" fill="#14100c"/>
+      </svg>
+      <figcaption id="tieNote"></figcaption>
+    </figure>
+
+    <table>
+      <thead>
+        <tr><th>Peça</th><th>Cor</th><th>Amostra</th></tr>
+      </thead>
+      <tbody id="pieces"></tbody>
+    </table>
+
+    <p>
+      <button id="tomorrowBtn" type="button">Ver a de amanhã</button>
+      <button id="todayBtn" type="button" hidden>Voltar para hoje</button>
+      <button id="copyBtn" type="button">Copiar combinação</button>
+    </p>
+    <p id="toast" role="status"></p>
+  </article>
+
+  <section>
+    <h2>Como funciona</h2>
+    <p><strong>5 paletós × 5 calças × 3 camisas = 75 combinações</strong></p>
+    <p>Os cinco ternos são preto, azul-marinho, cinza, marrom e bege (tan). Como paletó e calça
+    combinam entre si, cada paletó rende cinco looks, e as três camisas — branca, creme e azul-claro —
+    multiplicam tudo por três. A gravata entra como toque final, fora da conta.</p>
+  </section>
+
+  <section>
+    <h2>O guarda-roupa</h2>
+    <table>
+      <thead>
+        <tr><th>Item</th><th>Amostra</th><th>Detalhe</th></tr>
+      </thead>
+      <tbody id="wardrobe"></tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <p>Feito por Cello · Recife/PE · CSS com <a href="https://simplecss.org">Simple.css</a></p>
+</footer>
+
+<script>
+const SUITS = [
+  { name: "Preto",        color: "#1b1b1e" },
+  { name: "Azul-marinho", color: "#1f2c4d" },
+  { name: "Cinza",        color: "#6e7278" },
+  { name: "Marrom",       color: "#5a3d28" },
+  { name: "Bege",         color: "#c8a97e" },
+];
+const SHIRTS = [
+  { name: "Branca",     color: "#f7f5ef" },
+  { name: "Creme",      color: "#efe3c8" },
+  { name: "Azul-claro", color: "#b9d2e8" },
+];
+// Sugestão de gravata por camisa (fora da conta das 75)
+const TIES = [
+  { name: "Vinho",        color: "#7a1f2b" },
+  { name: "Verde-escuro", color: "#1e4634" },
+  { name: "Azul-marinho", color: "#24365e" },
+];
+
+const TOTAL = SUITS.length * SUITS.length * SHIRTS.length; // 75
+
+// Permutação fixa das 75 combinações: passo 37 (coprimo com 75) embaralha
+// a ordem sem repetir, então o ciclo inteiro passa sem repetição.
+function comboForDay(dayIndex) {
+  const n = ((dayIndex % TOTAL) + TOTAL) % TOTAL;
+  const idx = (n * 37) % TOTAL;
+  const shirt = Math.floor(idx / 25);
+  const rest = idx % 25;
+  const jacket = Math.floor(rest / 5);
+  const pants = rest % 5;
+  return { n, jacket: SUITS[jacket], pants: SUITS[pants], shirt: SHIRTS[shirt], tie: TIES[shirt] };
+}
+
+function dayIndexOf(date) {
+  return Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
+}
+
+function swatch(color) {
+  return '<svg width="24" height="24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5" fill="' + color + '" stroke="#888"/></svg>';
+}
+
+let offset = 0; // 0 = hoje, 1 = amanhã
+
+function render() {
+  const date = new Date();
+  date.setDate(date.getDate() + offset);
+  const combo = comboForDay(dayIndexOf(date));
+
+  document.getElementById("dateLabel").textContent =
+    (offset === 0 ? "Hoje · " : "Amanhã · ") +
+    date.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
+  document.getElementById("comboNum").textContent =
+    "Combinação " + (combo.n + 1) + " de " + TOTAL + " do ciclo.";
+
+  const pieces = [
+    { role: "Paletó", item: combo.jacket },
+    { role: "Calça", item: combo.pants },
+    { role: "Camisa", item: combo.shirt },
+    { role: "Gravata (sugestão)", item: combo.tie },
+  ];
+  document.getElementById("pieces").innerHTML = pieces.map(p =>
+    "<tr><td>" + p.role + "</td><td><strong>" + p.item.name + "</strong></td><td>" + swatch(p.item.color) + "</td></tr>"
+  ).join("");
+
+  document.getElementById("svgJacketL").setAttribute("fill", combo.jacket.color);
+  document.getElementById("svgJacketR").setAttribute("fill", combo.jacket.color);
+  document.getElementById("svgPants").setAttribute("fill", combo.pants.color);
+  document.getElementById("svgShirt").setAttribute("fill", combo.shirt.color);
+  document.getElementById("svgTie").setAttribute("fill", combo.tie.color);
+
+  document.getElementById("tieNote").textContent =
+    combo.jacket.name === combo.pants.name
+      ? "Hoje é o terno completo, paletó e calça da mesma cor."
+      : "Paletó e calça de ternos diferentes, que é onde o sistema rende.";
+
+  document.getElementById("tomorrowBtn").hidden = offset !== 0;
+  document.getElementById("todayBtn").hidden = offset === 0;
+  document.getElementById("toast").textContent = "";
+  return combo;
+}
+
+let current = render();
+
+document.getElementById("tomorrowBtn").addEventListener("click", () => { offset = 1; current = render(); });
+document.getElementById("todayBtn").addEventListener("click", () => { offset = 0; current = render(); });
+document.getElementById("copyBtn").addEventListener("click", async () => {
+  const text = "Combinação do dia: paletó " + current.jacket.name.toLowerCase() +
+    ", calça " + current.pants.name.toLowerCase() +
+    ", camisa " + current.shirt.name.toLowerCase() +
+    " e gravata " + current.tie.name.toLowerCase() + ".";
+  try { await navigator.clipboard.writeText(text); } catch (e) {}
+  document.getElementById("toast").textContent = "Combinação copiada.";
+});
+
+document.getElementById("wardrobe").innerHTML =
+  SUITS.map(s => "<tr><td><strong>Terno " + s.name.toLowerCase() + "</strong></td><td>" + swatch(s.color) + "</td><td>paletó + calça</td></tr>").join("") +
+  SHIRTS.map(s => "<tr><td><strong>Camisa " + s.name.toLowerCase() + "</strong></td><td>" + swatch(s.color) + "</td><td>2 unidades</td></tr>").join("");
+</script>
+</body>
+</html>
