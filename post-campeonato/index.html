@@ -7,7 +7,10 @@
 <meta name="description" content="Monte o post quadrado do campeonato da sua loja: arte de fundo, bordas curvas, logos e textos, e baixe em PNG 1080 por 1080.">
 <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
 <style>
-@media (max-width: 820px) {
+main section { display: flex; flex-wrap: wrap; gap: 0 1.5rem; align-items: start; }
+  main section > h2, main section > div { flex: 1 1 100%; }
+  main section > p { flex: 1 1 230px; }
+  @media (max-width: 820px) {
   main { grid-template-columns: 1fr !important; }
   main > section { order: -1; position: sticky !important; top: 0; z-index: 10; background: var(--bg); padding-bottom: .5rem; }
   main > section canvas { display: block; margin: 0 auto; transition: width .25s ease; }
@@ -145,7 +148,9 @@
         <option value="cabinet-grotesk|Cabinet Grotesk">Cabinet Grotesk</option>
         <option value="general-sans|General Sans">General Sans</option>
         <option value="zodiak|Zodiak">Zodiak</option>
-      </select></p>
+      </select><br>
+      <label><input id="negrito-titulo" type="checkbox" checked> Negrito</label>
+      <label><input id="italico-titulo" type="checkbox"> Itálico</label></p>
     <p><label for="fonteArquivo-titulo">Ou envie a sua fonte</label><br>
       <input id="fonteArquivo-titulo" type="file" accept=".ttf,.otf,.woff,.woff2,font/*"></p>
     <p><label for="alinhamento-titulo">Alinhamento</label><br>
@@ -182,7 +187,9 @@ Inscrição na loja ou pelo direct</textarea></p>
         <option value="cabinet-grotesk|Cabinet Grotesk">Cabinet Grotesk</option>
         <option value="general-sans|General Sans">General Sans</option>
         <option value="zodiak|Zodiak">Zodiak</option>
-      </select></p>
+      </select><br>
+      <label><input id="negrito-info" type="checkbox"> Negrito</label>
+      <label><input id="italico-info" type="checkbox"> Itálico</label></p>
     <p><label for="fonteArquivo-info">Ou envie a sua fonte</label><br>
       <input id="fonteArquivo-info" type="file" accept=".ttf,.otf,.woff,.woff2,font/*"></p>
     <p><label for="alinhamento-info">Alinhamento</label><br>
@@ -218,7 +225,9 @@ para o top 4</textarea></p>
         <option value="cabinet-grotesk|Cabinet Grotesk">Cabinet Grotesk</option>
         <option value="general-sans|General Sans">General Sans</option>
         <option value="zodiak|Zodiak">Zodiak</option>
-      </select></p>
+      </select><br>
+      <label><input id="negrito-destaque" type="checkbox" checked> Negrito</label>
+      <label><input id="italico-destaque" type="checkbox"> Itálico</label></p>
     <p><label for="fonteArquivo-destaque">Ou envie a sua fonte</label><br>
       <input id="fonteArquivo-destaque" type="file" accept=".ttf,.otf,.woff,.woff2,font/*"></p>
     <p><label for="alinhamento-destaque">Alinhamento</label><br>
@@ -357,7 +366,7 @@ function desenharTexto(texto, x, y, largura, negrito, id) {
   ctx.fillStyle = valor("cor-" + id);
   ctx.shadowColor = "rgba(0,0,0,0.45)";
   ctx.shadowBlur = 0;
-  ctx.font = (negrito ? "bold " : "") + tamanho + "px '" + familias[id] + "', system-ui, sans-serif";
+  ctx.font = (document.getElementById("italico-" + id).checked ? "italic " : "") + (document.getElementById("negrito-" + id).checked ? "bold " : "") + tamanho + "px '" + familias[id] + "', system-ui, sans-serif";
   ctx.textAlign = alinhamento;
   ctx.textBaseline = "top";
   quebrar(texto, largura).forEach((linha, i) => {
@@ -485,9 +494,9 @@ for (const id of ["fundo", "fundoTamanho", "fundoX", "fundoY",
   "logoEsquerda", "logoDireita", "logoEsquerdaTamanho", "logoEsquerdaX", "logoEsquerdaY",
   "logoDireitaTamanho", "logoDireitaX", "logoDireitaY",
   "titulo", "textoEsquerda", "textoDireita",
-  "alinhamento-titulo", "cor-titulo", "tamanho-titulo", "moverX-titulo", "moverY-titulo", "contorno-titulo", "corContorno-titulo", "contornoTamanho-titulo", "contornoNitidez-titulo",
-  "alinhamento-info", "cor-info", "tamanho-info", "moverX-info", "moverY-info", "contorno-info", "corContorno-info", "contornoTamanho-info", "contornoNitidez-info",
-  "alinhamento-destaque", "cor-destaque", "tamanho-destaque", "moverX-destaque", "moverY-destaque", "contorno-destaque", "corContorno-destaque", "contornoTamanho-destaque", "contornoNitidez-destaque", "contornoTamanho-destaque", "contornoNitidez-destaque"]) {
+  "negrito-titulo", "italico-titulo", "alinhamento-titulo", "cor-titulo", "tamanho-titulo", "moverX-titulo", "moverY-titulo", "contorno-titulo", "corContorno-titulo", "contornoTamanho-titulo", "contornoNitidez-titulo",
+  "negrito-info", "italico-info", "alinhamento-info", "cor-info", "tamanho-info", "moverX-info", "moverY-info", "contorno-info", "corContorno-info", "contornoTamanho-info", "contornoNitidez-info",
+  "negrito-destaque", "italico-destaque", "alinhamento-destaque", "cor-destaque", "tamanho-destaque", "moverX-destaque", "moverY-destaque", "contorno-destaque", "corContorno-destaque", "contornoTamanho-destaque", "contornoNitidez-destaque", "contornoTamanho-destaque", "contornoNitidez-destaque"]) {
   document.getElementById(id).addEventListener("input", desenhar);
 }
 
