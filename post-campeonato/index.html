@@ -7,7 +7,7 @@
 <meta name="description" content="Monte o post quadrado do campeonato da sua loja: arte de fundo, bordas curvas, logos e textos, e baixe em PNG 1080 por 1080.">
 <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
 </head>
-<body>
+<body style="display:block;max-width:none;margin:0;padding:1rem">
 <header>
   <nav>
     <a href="../">Cello</a>
@@ -20,14 +20,16 @@
   textos, e baixe em PNG de 1080 por 1080, tamanho que o Instagram aceita bem.</p>
 </header>
 
-<main style="display:grid;grid-template-columns:minmax(260px,1fr) minmax(280px,540px);gap:1.5rem;align-items:start;max-width:1200px">
+<main style="display:grid;grid-template-columns:minmax(260px,1fr) minmax(280px,540px);gap:1.5rem;align-items:start;max-width:none;width:100%">
 
   <div>
     <p>
       <button type="button" data-secao="sec-fundo">Fundo</button>
       <button type="button" data-secao="sec-bordas">Bordas</button>
       <button type="button" data-secao="sec-logos">Logos</button>
-      <button type="button" data-secao="sec-textos">Textos</button>
+      <button type="button" data-secao="sec-titulo">Título</button>
+      <button type="button" data-secao="sec-info">Informação</button>
+      <button type="button" data-secao="sec-destaque">Destaque</button>
     </p>
   <section id="sec-fundo">
     <h2>Fundo</h2>
@@ -112,58 +114,80 @@
     </p>
   </section>
 
-  <section id="sec-textos" hidden>
-    <h2>Textos</h2>
-    <p>
-      <label for="titulo">Título</label><br>
-      <input id="titulo" type="text" value="Campeonato da loja">
-    </p>
-    <p>
-      <label for="textoEsquerda">Informações (embaixo, à esquerda, 70%)</label><br>
-      <textarea id="textoEsquerda" rows="4">Sábado, às 14h
-Formato suíço, melhor de 3
-Inscrição na loja ou pelo direct</textarea>
-    </p>
-    <p>
-      <label for="textoDireita">Destaque (embaixo, à direita, 30%)</label><br>
-      <textarea id="textoDireita" rows="4">Premiação
-para o top 4</textarea>
-    </p>
-    <p>
-      <label for="fonte">Fonte (Fontshare)</label><br>
-      <select id="fonte">
+  <section id="sec-titulo" hidden>
+    <h2>Título</h2>
+    <p><label for="titulo">Texto</label><br><input id="titulo" type="text" value="Campeonato da loja"></p>
+    <p><label for="fonte-titulo">Fonte (Fontshare)</label><br>
+      <select id="fonte-titulo" class="fonte-seletor">
         <option value="clash-display|Clash Display">Clash Display</option>
         <option value="satoshi|Satoshi">Satoshi</option>
         <option value="cabinet-grotesk|Cabinet Grotesk">Cabinet Grotesk</option>
         <option value="general-sans|General Sans">General Sans</option>
         <option value="zodiak|Zodiak">Zodiak</option>
-      </select>
-    </p>
-    <p>
-      <label for="fonteArquivo">Ou envie a sua fonte (.ttf, .otf, .woff, .woff2)</label><br>
-      <input id="fonteArquivo" type="file" accept=".ttf,.otf,.woff,.woff2,font/*">
-    </p>
-    <p>
-      <label for="corTexto">Cor do texto</label><br>
-      <input id="corTexto" type="color" value="#ffffff">
-    </p>
-    <p>
-      <label>
-        <input id="contorno" type="checkbox" checked>
-        Contorno no texto
-      </label>
-    </p>
-    <p>
-      <label for="corContorno">Cor do contorno</label><br>
-      <select id="corContorno">
+      </select></p>
+    <p><label for="fonteArquivo-titulo">Ou envie a sua fonte</label><br>
+      <input id="fonteArquivo-titulo" type="file" accept=".ttf,.otf,.woff,.woff2,font/*"></p>
+    <p><label for="cor-titulo">Cor do texto</label><br>
+      <input id="cor-titulo" type="color" value="#ffffff"></p>
+    <p><label for="tamanho-titulo">Tamanho do texto</label><br>
+      <input id="tamanho-titulo" type="range" min="24" max="80" value="52"></p>
+    <p><label><input id="contorno-titulo" type="checkbox" checked> Contorno no texto</label></p>
+    <p><label for="corContorno-titulo">Cor do contorno</label><br>
+      <select id="corContorno-titulo">
         <option value="#000000">Preto</option>
         <option value="#ffffff">Branco</option>
-      </select>
-    </p>
-    <p>
-      <label for="tamanhoTexto">Tamanho do texto das informações</label><br>
-      <input id="tamanhoTexto" type="range" min="24" max="52" value="38">
-    </p>
+      </select></p>
+  </section>
+  <section id="sec-info" hidden>
+    <h2>Informação</h2>
+    <p><label for="textoEsquerda">Texto</label><br><textarea id="textoEsquerda" rows="4">Sábado, às 14h
+Formato suíço, melhor de 3
+Inscrição na loja ou pelo direct</textarea></p>
+    <p><label for="fonte-info">Fonte (Fontshare)</label><br>
+      <select id="fonte-info" class="fonte-seletor">
+        <option value="clash-display|Clash Display">Clash Display</option>
+        <option value="satoshi|Satoshi">Satoshi</option>
+        <option value="cabinet-grotesk|Cabinet Grotesk">Cabinet Grotesk</option>
+        <option value="general-sans|General Sans">General Sans</option>
+        <option value="zodiak|Zodiak">Zodiak</option>
+      </select></p>
+    <p><label for="fonteArquivo-info">Ou envie a sua fonte</label><br>
+      <input id="fonteArquivo-info" type="file" accept=".ttf,.otf,.woff,.woff2,font/*"></p>
+    <p><label for="cor-info">Cor do texto</label><br>
+      <input id="cor-info" type="color" value="#ffffff"></p>
+    <p><label for="tamanho-info">Tamanho do texto</label><br>
+      <input id="tamanho-info" type="range" min="24" max="80" value="38"></p>
+    <p><label><input id="contorno-info" type="checkbox" checked> Contorno no texto</label></p>
+    <p><label for="corContorno-info">Cor do contorno</label><br>
+      <select id="corContorno-info">
+        <option value="#000000">Preto</option>
+        <option value="#ffffff">Branco</option>
+      </select></p>
+  </section>
+  <section id="sec-destaque" hidden>
+    <h2>Destaque</h2>
+    <p><label for="textoDireita">Texto</label><br><textarea id="textoDireita" rows="4">Premiação
+para o top 4</textarea></p>
+    <p><label for="fonte-destaque">Fonte (Fontshare)</label><br>
+      <select id="fonte-destaque" class="fonte-seletor">
+        <option value="clash-display|Clash Display">Clash Display</option>
+        <option value="satoshi|Satoshi">Satoshi</option>
+        <option value="cabinet-grotesk|Cabinet Grotesk">Cabinet Grotesk</option>
+        <option value="general-sans|General Sans">General Sans</option>
+        <option value="zodiak|Zodiak">Zodiak</option>
+      </select></p>
+    <p><label for="fonteArquivo-destaque">Ou envie a sua fonte</label><br>
+      <input id="fonteArquivo-destaque" type="file" accept=".ttf,.otf,.woff,.woff2,font/*"></p>
+    <p><label for="cor-destaque">Cor do texto</label><br>
+      <input id="cor-destaque" type="color" value="#ffffff"></p>
+    <p><label for="tamanho-destaque">Tamanho do texto</label><br>
+      <input id="tamanho-destaque" type="range" min="24" max="80" value="38"></p>
+    <p><label><input id="contorno-destaque" type="checkbox" checked> Contorno no texto</label></p>
+    <p><label for="corContorno-destaque">Cor do contorno</label><br>
+      <select id="corContorno-destaque">
+        <option value="#000000">Preto</option>
+        <option value="#ffffff">Branco</option>
+      </select></p>
   </section>
   </div>
   <section style="position:sticky;top:1rem">
@@ -196,7 +220,7 @@ const cores = {
   verde: ["#6bffb0", "#0d7a3f"]
 };
 
-let familiaAtual = "Clash Display";
+const familias = { titulo: "Clash Display", info: "Clash Display", destaque: "Clash Display" };
 const carregadas = {};
 const enviadas = {};
 
@@ -269,17 +293,18 @@ function quebrar(texto, larguraMax) {
   return linhas;
 }
 
-function desenharTexto(texto, x, y, largura, alinhamento, tamanho, negrito) {
+function desenharTexto(texto, x, y, largura, alinhamento, negrito, id) {
+  const tamanho = Number(valor("tamanho-" + id));
   ctx.save();
-  ctx.fillStyle = valor("corTexto");
+  ctx.fillStyle = valor("cor-" + id);
   ctx.shadowColor = "rgba(0,0,0,0.45)";
   ctx.shadowBlur = 6;
-  ctx.font = (negrito ? "bold " : "") + tamanho + "px '" + familiaAtual + "', system-ui, sans-serif";
+  ctx.font = (negrito ? "bold " : "") + tamanho + "px '" + familias[id] + "', system-ui, sans-serif";
   ctx.textAlign = alinhamento;
   ctx.textBaseline = "top";
   quebrar(texto, largura).forEach((linha, i) => {
-    if (document.getElementById("contorno").checked) {
-      ctx.strokeStyle = valor("corContorno");
+    if (document.getElementById("contorno-" + id).checked) {
+      ctx.strokeStyle = valor("corContorno-" + id);
       ctx.lineWidth = Math.max(3, tamanho / 9);
       ctx.lineJoin = "round";
       ctx.strokeText(linha, x, y + i * tamanho * 1.3);
@@ -304,16 +329,15 @@ function desenhar() {
   const direita = enviadas.logoDireita || imagem(valor("logoDireita"));
   if (direita) conter(direita, W - 255, 18, 225, 115);
 
-  desenharTexto(valor("titulo"), W / 2, 48, 500, "center", 52, true);
+  desenharTexto(valor("titulo"), W / 2, 48, 500, "center", true, "titulo");
 
   const margem = 60;
   const larguraUtil = W - margem * 2;
-  const tamanho = Number(valor("tamanhoTexto"));
   const y = H - ALTURA_BAIXO + 8;
   desenharTexto(valor("textoEsquerda"), margem, y,
-    larguraUtil * 0.7 - 25, "left", tamanho, false);
+    larguraUtil * 0.7 - 25, "left", false, "info");
   desenharTexto(valor("textoDireita"), W - margem, y,
-    larguraUtil * 0.3 - 10, "right", tamanho, true);
+    larguraUtil * 0.3 - 10, "right", true, "destaque");
 }
 
 function ligarArquivo(id, chave) {
@@ -326,12 +350,12 @@ function ligarArquivo(id, chave) {
   });
 }
 
-async function carregarFonteFontshare() {
-  const [slug, nome] = valor("fonte").split("|");
+async function carregarFonteFontshare(id) {
+  const [slug, nome] = valor("fonte-" + id).split("|");
   const link = document.createElement("link");
   link.rel = "stylesheet";
   link.href = "https://api.fontshare.com/v2/css?f[]=" + slug + "@400,700&display=swap";
-  familiaAtual = nome;
+  familias[id] = nome;
   await new Promise((resolve) => {
     link.onload = resolve;
     link.onerror = resolve;
@@ -348,30 +372,33 @@ async function carregarCatalogoFontshare() {
   try {
     const resposta = await fetch("https://api.fontshare.com/v2/fonts?limit=200");
     const dados = await resposta.json();
-    const seletor = document.getElementById("fonte");
-    const atual = seletor.value;
-    seletor.innerHTML = "";
-    for (const fonte of dados.fonts) {
-      const opcao = document.createElement("option");
-      opcao.value = fonte.slug + "|" + fonte.name;
-      opcao.textContent = fonte.name;
-      seletor.appendChild(opcao);
+    for (const seletor of document.querySelectorAll(".fonte-seletor")) {
+      const atual = seletor.value;
+      seletor.innerHTML = "";
+      for (const fonte of dados.fonts) {
+        const opcao = document.createElement("option");
+        opcao.value = fonte.slug + "|" + fonte.name;
+        opcao.textContent = fonte.name;
+        seletor.appendChild(opcao);
+      }
+      seletor.value = atual;
     }
-    seletor.value = atual;
   } catch (e) { /* mantém as fontes iniciais */ }
 }
 
-document.getElementById("fonte").addEventListener("change", carregarFonteFontshare);
-document.getElementById("fonteArquivo").addEventListener("change", async (evento) => {
-  const arquivo = evento.target.files[0];
-  if (!arquivo) return;
-  const nome = "FonteEnviada";
-  const fonte = new FontFace(nome, await arquivo.arrayBuffer());
-  await fonte.load();
-  document.fonts.add(fonte);
-  familiaAtual = nome;
-  desenhar();
-});
+for (const id of ["titulo", "info", "destaque"]) {
+  document.getElementById("fonte-" + id).addEventListener("change", () => carregarFonteFontshare(id));
+  document.getElementById("fonteArquivo-" + id).addEventListener("change", async (evento) => {
+    const arquivo = evento.target.files[0];
+    if (!arquivo) return;
+    const nome = "FonteEnviada-" + id;
+    const fonte = new FontFace(nome, await arquivo.arrayBuffer());
+    await fonte.load();
+    document.fonts.add(fonte);
+    familias[id] = nome;
+    desenhar();
+  });
+}
 
 for (const botao of document.querySelectorAll("[data-secao]")) {
   botao.addEventListener("click", () => {
@@ -386,7 +413,10 @@ ligarArquivo("logoEsquerdaArquivo", "logoEsquerda");
 ligarArquivo("logoDireitaArquivo", "logoDireita");
 
 for (const id of ["fundo", "corTopo", "corBaixo", "logoEsquerda", "logoDireita",
-  "titulo", "textoEsquerda", "textoDireita", "corTexto", "contorno", "corContorno", "tamanhoTexto"]) {
+  "titulo", "textoEsquerda", "textoDireita",
+  "cor-titulo", "tamanho-titulo", "contorno-titulo", "corContorno-titulo",
+  "cor-info", "tamanho-info", "contorno-info", "corContorno-info",
+  "cor-destaque", "tamanho-destaque", "contorno-destaque", "corContorno-destaque"]) {
   document.getElementById(id).addEventListener("input", desenhar);
 }
 
@@ -406,7 +436,7 @@ document.getElementById("baixar").addEventListener("click", () => {
 });
 
 carregarCatalogoFontshare();
-carregarFonteFontshare();
+for (const id of ["titulo", "info", "destaque"]) carregarFonteFontshare(id);
 desenhar();
 </script>
 </body>
