@@ -140,6 +140,7 @@ para o top 4</textarea>
   <p>Feito por Cello · Recife/PE · CSS com <a href="https://simplecss.org">Simple.css</a></p>
 </footer>
 
+<script src="assets.js"></script>
 <script>
 "use strict";
 const canvas = document.getElementById("post");
@@ -167,7 +168,7 @@ function imagem(src) {
   if (!carregadas[src]) {
     const img = new Image();
     img.onload = desenhar;
-    img.src = src;
+    img.src = (window.ASSETS && window.ASSETS[src]) || src;
     carregadas[src] = img;
   }
   const img = carregadas[src];
