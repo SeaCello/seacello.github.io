@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post de campeonato — Cello</title>
+<meta name="description" content="Monte o post quadrado do campeonato da sua loja: fundo, bordas, logos e textos, e baixe em PNG 1080 por 1080.">
+<link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a href="../">Cello</a>
+    <a href="../combinacao-do-dia/">Combinação do dia</a>
+    <a href="./" aria-current="page">Post de campeonato</a>
+  </nav>
+  <h1>Post de campeonato</h1>
+  <p>Monte o post quadrado do campeonato da loja: escolha fundo e bordas,
+  coloque as logos, escreva as informações e baixe em PNG de 1080 por 1080,
+  tamanho que o Instagram aceita bem.</p>
+</header>
+
+<main>
+  <section>
+    <h2>Prévia</h2>
+    <canvas id="post" width="1080" height="1080"></canvas>
+    <p>
+      <button id="baixar" type="button">Baixar PNG 1080×1080</button>
+    </p>
+  </section>
+
+  <section>
+    <h2>Camadas</h2>
+
+    <p>
+      <label for="fundo">Plano de fundo</label><br>
+      <select id="fundo">
+        <option value="azul">Azul profundo</option>
+        <option value="roxo">Roxo de arena</option>
+        <option value="verde">Verde mesa de jogo</option>
+        <option value="preto">Preto clássico</option>
+        <option value="vermelho">Vermelho torneio</option>
+      </select>
+    </p>
+    <p>
+      <label for="fundoArquivo">Ou envie a imagem de fundo</label><br>
+      <input id="fundoArquivo" type="file" accept="image/*">
+    </p>
+
+    <p>
+      <label for="bordaTopo">Borda de cima</label><br>
+      <select id="bordaTopo">
+        <option value="dourada">Dourada</option>
+        <option value="prata">Prata</option>
+        <option value="neon">Neon</option>
+        <option value="nenhuma">Nenhuma</option>
+      </select>
+    </p>
+    <p>
+      <label for="bordaTopoArquivo">Ou envie a imagem da borda de cima</label><br>
+      <input id="bordaTopoArquivo" type="file" accept="image/*">
+    </p>
+
+    <p>
+      <label for="bordaInfo">Borda das informações</label><br>
+      <select id="bordaInfo">
+        <option value="dourada">Dourada</option>
+        <option value="prata">Prata</option>
+        <option value="neon">Neon</option>
+        <option value="nenhuma">Nenhuma</option>
+      </select>
+    </p>
+    <p>
+      <label for="bordaInfoArquivo">Ou envie a imagem da borda das informações</label><br>
+      <input id="bordaInfoArquivo" type="file" accept="image/*">
+    </p>
+
+    <p>
+      <label for="logoLoja">Logo da loja (canto superior esquerdo)</label><br>
+      <input id="logoLoja" type="file" accept="image/*">
+    </p>
+    <p>
+      <label for="logoCampeonato">Logo do campeonato ou do jogo</label><br>
+      <input id="logoCampeonato" type="file" accept="image/*">
+    </p>
+  </section>
+
+  <section>
+    <h2>Textos</h2>
+    <p>
+      <label for="titulo">Título</label><br>
+      <input id="titulo" type="text" value="Campeonato da loja">
+    </p>
+    <p>
+      <label for="textoEsquerda">Informações (área maior, 70%)</label><br>
+      <textarea id="textoEsquerda" rows="5">Sábado, às 14h
+Formato suíço, melhor de 3
+Inscrição na loja ou pelo direct
+Traga seu deck e chegue 30 min antes</textarea>
+    </p>
+    <p>
+      <label for="textoDireita">Destaque (área menor, 30%)</label><br>
+      <textarea id="textoDireita" rows="5">Premiação
+para o top 4
+Vagas
+limitadas</textarea>
+    </p>
+    <p>
+      <label for="corTexto">Cor do texto</label><br>
+      <input id="corTexto" type="color" value="#ffffff">
+    </p>
+    <p>
+      <label for="tamanhoTexto">Tamanho do texto das informações</label><br>
+      <input id="tamanhoTexto" type="range" min="24" max="56" value="38">
+    </p>
+    <p>
+      <label for="escurecer">Escurecer o fundo atrás do texto</label><br>
+      <input id="escurecer" type="range" min="0" max="90" value="55">
+    </p>
+  </section>
+</main>
+
+<footer>
+  <p>Feito por Cello · Recife/PE · CSS com <a href="https://simplecss.org">Simple.css</a></p>
+</footer>
+
+<script>
+"use strict";
+const canvas = document.getElementById("post");
+const ctx = canvas.getContext("2d");
+const W = 1080, H = 1080;
+const imagens = {};
+
+const fundos = {
+  azul: ["#0b1e4b", "#1450a0"],
+  roxo: ["#2a0a4a", "#7b2d8b"],
+  verde: ["#06351f", "#12805c"],
+  preto: ["#0a0a0a", "#333333"],
+  vermelho: ["#4a0a0a", "#a01818"]
+};
+const bordas = {
+  dourada: "#d4af37",
+  prata: "#c0c0c0",
+  neon: "#00e5ff"
+};
+
+function valor(id) { return document.getElementById(id).value; }
+
+function cobrir(img, x, y, w, h) {
+  const escala = Math.max(w / img.width, h / img.height);
+  const dw = img.width * escala, dh = img.height * escala;
+  ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+}
+
+function conter(img, x, y, w, h) {
+  const escala = Math.min(w / img.width, h / img.height);
+  const dw = img.width * escala, dh = img.height * escala;
+  ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+}
+
+function desenharFundo() {
+  if (imagens.fundo) { cobrir(imagens.fundo, 0, 0, W, H); return; }
+  const cores = fundos[valor("fundo")] || fundos.azul;
+  const g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, cores[0]);
+  g.addColorStop(1, cores[1]);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+  ctx.save();
+  ctx.globalAlpha = 0.12;
+  ctx.fillStyle = "#ffffff";
+  for (let i = -4; i < 14; i++) {
+    ctx.beginPath();
+    ctx.arc(i * 120, (i % 3) * 180 + 120, 70, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function desenharBorda(tipo, img, x, y, w, h) {
+  if (img) { ctx.drawImage(img, x, y, w, h); return; }
+  if (tipo === "nenhuma") return;
+  ctx.save();
+  ctx.strokeStyle = bordas[tipo] || bordas.dourada;
+  ctx.lineWidth = 10;
+  ctx.strokeRect(x + 5, y + 5, w - 10, h - 10);
+  ctx.lineWidth = 3;
+  ctx.strokeRect(x + 22, y + 22, w - 44, h - 44);
+  ctx.restore();
+}
+
+function quebrar(texto, larguraMax) {
+  const linhas = [];
+  for (const paragrafo of texto.split("\n")) {
+    let linha = "";
+    for (const palavra of paragrafo.split(/\s+/).filter(Boolean)) {
+      const teste = linha ? linha + " " + palavra : palavra;
+      if (ctx.measureText(teste).width > larguraMax && linha) {
+        linhas.push(linha);
+        linha = palavra;
+      } else {
+        linha = teste;
+      }
+    }
+    linhas.push(linha);
+  }
+  return linhas;
+}
+
+function desenharTexto(texto, x, y, largura, alinhamento, tamanho, negrito) {
+  ctx.save();
+  ctx.fillStyle = valor("corTexto");
+  ctx.font = (negrito ? "bold " : "") + tamanho + "px system-ui, sans-serif";
+  ctx.textAlign = alinhamento;
+  ctx.textBaseline = "top";
+  const alturaLinha = tamanho * 1.3;
+  quebrar(texto, largura).forEach((linha, i) => {
+    ctx.fillText(linha, x, y + i * alturaLinha);
+  });
+  ctx.restore();
+}
+
+function selo(texto, x, y, w, h) {
+  ctx.save();
+  ctx.globalAlpha = 0.85;
+  ctx.fillStyle = "#000000";
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, 24);
+  ctx.fill();
+  ctx.globalAlpha = 1;
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 34px system-ui, sans-serif";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(texto, x + w / 2, y + h / 2, w - 30);
+  ctx.restore();
+}
+
+function desenhar() {
+  ctx.clearRect(0, 0, W, H);
+  desenharFundo();
+
+  // Borda de cima, com título e logo da loja no canto superior esquerdo.
+  desenharBorda(valor("bordaTopo"), imagens.bordaTopo, 30, 30, W - 60, 210);
+  if (imagens.logoLoja) conter(imagens.logoLoja, 55, 50, 190, 170);
+  else selo("LOGO DA LOJA", 55, 70, 190, 130);
+  desenharTexto(valor("titulo"), W / 2 + 90, 95, 640, "center", 58, true);
+
+  // Logo do campeonato ou do jogo, no meio.
+  if (imagens.logoCampeonato) conter(imagens.logoCampeonato, 240, 275, 600, 330);
+  else selo("LOGO DO CAMPEONATO", 290, 360, 500, 170);
+
+  // Caixa de informações com borda: 70% texto à esquerda, 30% à direita.
+  const caixa = { x: 30, y: 645, w: W - 60, h: 405 };
+  ctx.save();
+  ctx.fillStyle = "rgba(0,0,0," + (valor("escurecer") / 100) + ")";
+  ctx.fillRect(caixa.x, caixa.y, caixa.w, caixa.h);
+  ctx.restore();
+  desenharBorda(valor("bordaInfo"), imagens.bordaInfo, caixa.x, caixa.y, caixa.w, caixa.h);
+
+  const margem = 55;
+  const larguraUtil = caixa.w - margem * 2;
+  const larguraEsquerda = larguraUtil * 0.7;
+  const larguraDireita = larguraUtil * 0.3;
+  const tamanho = Number(valor("tamanhoTexto"));
+  desenharTexto(valor("textoEsquerda"), caixa.x + margem, caixa.y + 50,
+    larguraEsquerda - 25, "left", tamanho, false);
+  desenharTexto(valor("textoDireita"), caixa.x + caixa.w - margem, caixa.y + 50,
+    larguraDireita - 10, "right", tamanho, true);
+}
+
+function ligarArquivo(id, chave) {
+  document.getElementById(id).addEventListener("change", (evento) => {
+    const arquivo = evento.target.files[0];
+    if (!arquivo) { delete imagens[chave]; desenhar(); return; }
+    const img = new Image();
+    img.onload = () => { imagens[chave] = img; desenhar(); };
+    img.src = URL.createObjectURL(arquivo);
+  });
+}
+
+ligarArquivo("fundoArquivo", "fundo");
+ligarArquivo("bordaTopoArquivo", "bordaTopo");
+ligarArquivo("bordaInfoArquivo", "bordaInfo");
+ligarArquivo("logoLoja", "logoLoja");
+ligarArquivo("logoCampeonato", "logoCampeonato");
+
+for (const id of ["fundo", "bordaTopo", "bordaInfo", "titulo",
+  "textoEsquerda", "textoDireita", "corTexto", "tamanhoTexto", "escurecer"]) {
+  document.getElementById(id).addEventListener("input", desenhar);
+}
+
+document.getElementById("baixar").addEventListener("click", () => {
+  const a = document.createElement("a");
+  a.download = "post-campeonato.png";
+  a.href = canvas.toDataURL("image/png");
+  a.click();
+});
+
+desenhar();
+</script>
+</body>
+</html>
