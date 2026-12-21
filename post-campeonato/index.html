@@ -161,11 +161,14 @@
     <p><label for="moverX-titulo">Mover texto para os lados</label><br><input id="moverX-titulo" type="range" min="-400" max="400" value="0"></p>
     <p><label for="moverY-titulo">Mover texto para cima e para baixo</label><br><input id="moverY-titulo" type="range" min="-40" max="300" value="0"></p>
     
+    <p><button type="button" data-contorno="titulo">Contorno</button></p>
+    <div id="controles-contorno-titulo" hidden>
     <p><label><input id="contorno-titulo" type="checkbox" checked> Contorno no texto</label></p>
     <p><label for="corContorno-titulo">Cor do contorno</label><br>
       <input id="corContorno-titulo" type="color" value="#000000"></p>
     <p><label for="contornoTamanho-titulo">Tamanho do contorno</label><br><input id="contornoTamanho-titulo" type="range" min="0" max="30" value="10"></p>
     <p><label for="contornoNitidez-titulo">Nitidez do contorno</label><br><input id="contornoNitidez-titulo" type="range" min="0" max="100" value="100"></p>
+    </div>
   </section>
   <section style="border:none" id="sec-info" hidden>
     <h2>Informação</h2>
@@ -195,11 +198,14 @@ Inscrição na loja ou pelo direct</textarea></p>
     <p><label for="moverX-info">Mover texto para os lados</label><br><input id="moverX-info" type="range" min="-400" max="400" value="0"></p>
     <p><label for="moverY-info">Mover texto para cima e para baixo</label><br><input id="moverY-info" type="range" min="-300" max="300" value="0"></p>
     
+    <p><button type="button" data-contorno="info">Contorno</button></p>
+    <div id="controles-contorno-info" hidden>
     <p><label><input id="contorno-info" type="checkbox" checked> Contorno no texto</label></p>
     <p><label for="corContorno-info">Cor do contorno</label><br>
       <input id="corContorno-info" type="color" value="#000000"></p>
     <p><label for="contornoTamanho-info">Tamanho do contorno</label><br><input id="contornoTamanho-info" type="range" min="0" max="30" value="10"></p>
     <p><label for="contornoNitidez-info">Nitidez do contorno</label><br><input id="contornoNitidez-info" type="range" min="0" max="100" value="100"></p>
+    </div>
   </section>
   <section style="border:none" id="sec-destaque" hidden>
     <h2>Destaque</h2>
@@ -228,11 +234,14 @@ para o top 4</textarea></p>
     <p><label for="moverX-destaque">Mover texto para os lados</label><br><input id="moverX-destaque" type="range" min="-400" max="400" value="0"></p>
     <p><label for="moverY-destaque">Mover texto para cima e para baixo</label><br><input id="moverY-destaque" type="range" min="-300" max="300" value="0"></p>
     
+    <p><button type="button" data-contorno="destaque">Contorno</button></p>
+    <div id="controles-contorno-destaque" hidden>
     <p><label><input id="contorno-destaque" type="checkbox" checked> Contorno no texto</label></p>
     <p><label for="corContorno-destaque">Cor do contorno</label><br>
       <input id="corContorno-destaque" type="color" value="#000000"></p>
     <p><label for="contornoTamanho-destaque">Tamanho do contorno</label><br><input id="contornoTamanho-destaque" type="range" min="0" max="30" value="10"></p>
     <p><label for="contornoNitidez-destaque">Nitidez do contorno</label><br><input id="contornoNitidez-destaque" type="range" min="0" max="100" value="100"></p>
+    </div>
   </section>
   </div>
   <section style="border:none;position:sticky;top:1rem">
@@ -457,6 +466,13 @@ for (const botao of document.querySelectorAll("[data-secao]")) {
     for (const secao of document.querySelectorAll("[id^='sec-']")) {
       secao.hidden = secao.id !== botao.dataset.secao;
     }
+  });
+}
+
+for (const botao of document.querySelectorAll("[data-contorno]")) {
+  botao.addEventListener("click", () => {
+    const div = document.getElementById("controles-contorno-" + botao.dataset.contorno);
+    div.hidden = !div.hidden;
   });
 }
 
