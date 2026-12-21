@@ -385,8 +385,12 @@ function desenharTexto(texto, x, y, largura, negrito, id) {
 }
 
 function desenhar() {
-  ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+  ctx.setTransform(ctx.canvas.width / W, 0, 0, ctx.canvas.height / H, 0, 0);
   ctx.clearRect(0, 0, W, H);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, W, H);
+  ctx.clip();
   const fundo = enviadas.fundo || imagem(valor("fundo"));
   if (fundo) cobrir(fundo, 0, 0, W, H);
   else { ctx.fillStyle = "#1450a0"; ctx.fillRect(0, 0, W, H); }
@@ -408,6 +412,7 @@ function desenhar() {
     larguraUtil * 0.7 - 25, false, "info");
   desenharTexto(valor("textoDireita"), margem + larguraUtil * 0.7, y,
     larguraUtil * 0.3, true, "destaque");
+  ctx.restore();
 }
 
 function ligarArquivo(id, chave) {
