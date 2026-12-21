@@ -164,6 +164,8 @@
     <p><label><input id="contorno-titulo" type="checkbox" checked> Contorno no texto</label></p>
     <p><label for="corContorno-titulo">Cor do contorno</label><br>
       <input id="corContorno-titulo" type="color" value="#000000"></p>
+    <p><label for="contornoTamanho-titulo">Tamanho do contorno</label><br><input id="contornoTamanho-titulo" type="range" min="0" max="30" value="10"></p>
+    <p><label for="contornoNitidez-titulo">Nitidez do contorno</label><br><input id="contornoNitidez-titulo" type="range" min="0" max="100" value="100"></p>
   </section>
   <section style="border:none" id="sec-info" hidden>
     <h2>Informação</h2>
@@ -196,6 +198,8 @@ Inscrição na loja ou pelo direct</textarea></p>
     <p><label><input id="contorno-info" type="checkbox" checked> Contorno no texto</label></p>
     <p><label for="corContorno-info">Cor do contorno</label><br>
       <input id="corContorno-info" type="color" value="#000000"></p>
+    <p><label for="contornoTamanho-info">Tamanho do contorno</label><br><input id="contornoTamanho-info" type="range" min="0" max="30" value="10"></p>
+    <p><label for="contornoNitidez-info">Nitidez do contorno</label><br><input id="contornoNitidez-info" type="range" min="0" max="100" value="100"></p>
   </section>
   <section style="border:none" id="sec-destaque" hidden>
     <h2>Destaque</h2>
@@ -227,6 +231,8 @@ para o top 4</textarea></p>
     <p><label><input id="contorno-destaque" type="checkbox" checked> Contorno no texto</label></p>
     <p><label for="corContorno-destaque">Cor do contorno</label><br>
       <input id="corContorno-destaque" type="color" value="#000000"></p>
+    <p><label for="contornoTamanho-destaque">Tamanho do contorno</label><br><input id="contornoTamanho-destaque" type="range" min="0" max="30" value="10"></p>
+    <p><label for="contornoNitidez-destaque">Nitidez do contorno</label><br><input id="contornoNitidez-destaque" type="range" min="0" max="100" value="100"></p>
   </section>
   </div>
   <section style="border:none;position:sticky;top:1rem">
@@ -341,16 +347,19 @@ function desenharTexto(texto, x, y, largura, negrito, id) {
   ctx.save();
   ctx.fillStyle = valor("cor-" + id);
   ctx.shadowColor = "rgba(0,0,0,0.45)";
-  ctx.shadowBlur = 6;
+  ctx.shadowBlur = 0;
   ctx.font = (negrito ? "bold " : "") + tamanho + "px '" + familias[id] + "', system-ui, sans-serif";
   ctx.textAlign = alinhamento;
   ctx.textBaseline = "top";
   quebrar(texto, largura).forEach((linha, i) => {
     if (document.getElementById("contorno-" + id).checked) {
       ctx.strokeStyle = valor("corContorno-" + id);
-      ctx.lineWidth = Math.max(3, tamanho / 9);
+      ctx.lineWidth = Number(valor("contornoTamanho-" + id));
+      ctx.shadowColor = valor("corContorno-" + id);
+      ctx.shadowBlur = (100 - Number(valor("contornoNitidez-" + id))) / 5;
       ctx.lineJoin = "round";
       ctx.strokeText(linha, xTexto, y + i * tamanho * 1.3);
+      ctx.shadowBlur = 0;
     }
     ctx.fillText(linha, xTexto, y + i * tamanho * 1.3);
   });
@@ -460,9 +469,9 @@ for (const id of ["fundo", "fundoTamanho", "fundoX", "fundoY",
   "logoEsquerda", "logoDireita", "logoEsquerdaTamanho", "logoEsquerdaX", "logoEsquerdaY",
   "logoDireitaTamanho", "logoDireitaX", "logoDireitaY",
   "titulo", "textoEsquerda", "textoDireita",
-  "alinhamento-titulo", "cor-titulo", "tamanho-titulo", "moverX-titulo", "moverY-titulo", "contorno-titulo", "corContorno-titulo",
-  "alinhamento-info", "cor-info", "tamanho-info", "moverX-info", "moverY-info", "contorno-info", "corContorno-info",
-  "alinhamento-destaque", "cor-destaque", "tamanho-destaque", "moverX-destaque", "moverY-destaque", "contorno-destaque", "corContorno-destaque"]) {
+  "alinhamento-titulo", "cor-titulo", "tamanho-titulo", "moverX-titulo", "moverY-titulo", "contorno-titulo", "corContorno-titulo", "contornoTamanho-titulo", "contornoNitidez-titulo",
+  "alinhamento-info", "cor-info", "tamanho-info", "moverX-info", "moverY-info", "contorno-info", "corContorno-info", "contornoTamanho-info", "contornoNitidez-info",
+  "alinhamento-destaque", "cor-destaque", "tamanho-destaque", "moverX-destaque", "moverY-destaque", "contorno-destaque", "corContorno-destaque", "contornoTamanho-destaque", "contornoNitidez-destaque", "contornoTamanho-destaque", "contornoNitidez-destaque"]) {
   document.getElementById(id).addEventListener("input", desenhar);
 }
 
