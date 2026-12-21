@@ -9,7 +9,8 @@
 <style>
 @media (max-width: 820px) {
   main { grid-template-columns: 1fr !important; }
-  main > section { order: -1; position: static !important; }
+  main > section { order: -1; position: sticky !important; top: 0; z-index: 10; background: var(--bg); padding-bottom: .5rem; }
+  main > section canvas { display: block; margin: 0 auto; transition: width .25s ease; }
 }
 </style>
 </head>
@@ -479,6 +480,11 @@ document.getElementById("baixar").addEventListener("click", () => {
   a.href = saida.toDataURL("image/png");
   a.click();
 });
+
+window.addEventListener("scroll", () => {
+  if (window.innerWidth > 820) { canvas.style.width = ""; return; }
+  canvas.style.width = window.scrollY > 140 ? "52%" : "100%";
+}, { passive: true });
 
 carregarCatalogoFontshare();
 for (const id of ["titulo", "info", "destaque"]) carregarFonteFontshare(id);
