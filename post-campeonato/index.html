@@ -147,7 +147,8 @@ const canvas = document.getElementById("post");
 let ctx = canvas.getContext("2d");
 const W = 1080, H = 1080;
 // Altura da borda curva no centro: dois terços da primeira versão.
-const ALTURA_BORDA = 215;
+const ALTURA_CIMA = 150;
+const ALTURA_BAIXO = 175;
 
 const cores = {
   azul: ["#5aa2ff", "#0d3f9e"],
@@ -192,16 +193,19 @@ function conter(img, x, y, w, h) {
 // borda, com gradiente do claro para o escuro da mesma cor.
 function bordaCurva(cor, emCima) {
   const par = cores[cor] || cores.azul;
+  const altura = emCima ? ALTURA_CIMA : ALTURA_BAIXO;
   const g = emCima
-    ? ctx.createLinearGradient(0, ALTURA_BORDA, 0, 0)
-    : ctx.createLinearGradient(0, H - ALTURA_BORDA, 0, H);
+    ? ctx.createLinearGradient(0, altura, 0, 0)
+    : ctx.createLinearGradient(0, H - altura, 0, H);
   g.addColorStop(0, par[0]);
   g.addColorStop(1, par[1]);
   ctx.save();
   ctx.beginPath();
   ctx.rect(0, 0, W, H);
-  const cy = emCima ? H - 240 : 240;
-  ctx.ellipse(W / 2, cy, 920, 520 + (320 - ALTURA_BORDA), 0, 0, Math.PI * 2);
+  // Oval bem esticado: curva pouco acentuada.
+  const ry = 950;
+  const cy = emCima ? altura + ry : H - altura - ry;
+  ctx.ellipse(W / 2, cy, 1500, ry, 0, 0, Math.PI * 2);
   ctx.clip("evenodd");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
@@ -251,16 +255,16 @@ function desenhar() {
   bordaCurva(valor("corBaixo"), false);
 
   const esquerda = enviadas.logoEsquerda || imagem(valor("logoEsquerda"));
-  if (esquerda) conter(esquerda, 35, 25, 300, 165);
+  if (esquerda) conter(esquerda, 30, 18, 225, 115);
   const direita = enviadas.logoDireita || imagem(valor("logoDireita"));
-  if (direita) conter(direita, W - 335, 25, 300, 165);
+  if (direita) conter(direita, W - 255, 18, 225, 115);
 
-  desenharTexto(valor("titulo"), W / 2, 215, 900, "center", 62, true);
+  desenharTexto(valor("titulo"), W / 2, 48, 500, "center", 52, true);
 
   const margem = 60;
   const larguraUtil = W - margem * 2;
   const tamanho = Number(valor("tamanhoTexto"));
-  const y = H - ALTURA_BORDA + 45;
+  const y = H - ALTURA_BAIXO + 35;
   desenharTexto(valor("textoEsquerda"), margem, y,
     larguraUtil * 0.7 - 25, "left", tamanho, false);
   desenharTexto(valor("textoDireita"), W - margem, y,
