@@ -20,14 +20,16 @@
   textos, e baixe em PNG de 1080 por 1080, tamanho que o Instagram aceita bem.</p>
 </header>
 
-<main>
-  <section>
-    <h2>Prévia</h2>
-    <canvas id="post" width="540" height="540"></canvas>
-    <p><button id="baixar" type="button">Baixar PNG 1080×1080</button></p>
-  </section>
+<main style="display:grid;grid-template-columns:minmax(260px,1fr) minmax(280px,540px);gap:1.5rem;align-items:start;max-width:1200px">
 
-  <section>
+  <div>
+    <p>
+      <button type="button" data-secao="sec-fundo">Fundo</button>
+      <button type="button" data-secao="sec-bordas">Bordas</button>
+      <button type="button" data-secao="sec-logos">Logos</button>
+      <button type="button" data-secao="sec-textos">Textos</button>
+    </p>
+  <section id="sec-fundo">
     <h2>Fundo</h2>
     <p>
       <label for="fundo">Arte de fundo</label><br>
@@ -46,7 +48,7 @@
     </p>
   </section>
 
-  <section>
+  <section id="sec-bordas" hidden>
     <h2>Bordas</h2>
     <p>
       <label for="corTopo">Cor da borda de cima</label><br>
@@ -74,7 +76,7 @@
     </p>
   </section>
 
-  <section>
+  <section id="sec-logos" hidden>
     <h2>Logos do topo</h2>
     <p>
       <label for="logoEsquerda">Logo do canto superior esquerdo</label><br>
@@ -110,7 +112,7 @@
     </p>
   </section>
 
-  <section>
+  <section id="sec-textos" hidden>
     <h2>Textos</h2>
     <p>
       <label for="titulo">Título</label><br>
@@ -162,6 +164,12 @@ para o top 4</textarea>
       <label for="tamanhoTexto">Tamanho do texto das informações</label><br>
       <input id="tamanhoTexto" type="range" min="24" max="52" value="38">
     </p>
+  </section>
+  </div>
+  <section style="position:sticky;top:1rem">
+    <h2>Prévia</h2>
+    <canvas id="post" width="540" height="540" style="max-width:100%;height:auto"></canvas>
+    <p><button id="baixar" type="button">Baixar PNG 1080×1080</button></p>
   </section>
 </main>
 
@@ -323,8 +331,12 @@ async function carregarFonteFontshare() {
   const link = document.createElement("link");
   link.rel = "stylesheet";
   link.href = "https://api.fontshare.com/v2/css?f[]=" + slug + "@400,700&display=swap";
-  document.head.appendChild(link);
   familiaAtual = nome;
+  await new Promise((resolve) => {
+    link.onload = resolve;
+    link.onerror = resolve;
+    document.head.appendChild(link);
+  });
   try {
     await document.fonts.load("700 52px '" + nome + "'");
     await document.fonts.load("400 38px '" + nome + "'");
@@ -360,6 +372,14 @@ document.getElementById("fonteArquivo").addEventListener("change", async (evento
   familiaAtual = nome;
   desenhar();
 });
+
+for (const botao of document.querySelectorAll("[data-secao]")) {
+  botao.addEventListener("click", () => {
+    for (const secao of document.querySelectorAll("[id^='sec-']")) {
+      secao.hidden = secao.id !== botao.dataset.secao;
+    }
+  });
+}
 
 ligarArquivo("fundoArquivo", "fundo");
 ligarArquivo("logoEsquerdaArquivo", "logoEsquerda");
