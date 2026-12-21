@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
 </head>
 <body style="display:block;max-width:none;margin:0;padding:1rem">
-<header>
+<header style="border:none">
   <nav>
     <a href="../">Cello</a>
     <a href="../combinacao-do-dia/">Combinação do dia</a>
@@ -31,7 +31,7 @@
       <button type="button" data-secao="sec-info">Informação</button>
       <button type="button" data-secao="sec-destaque">Destaque</button>
     </p>
-  <section id="sec-fundo">
+  <section style="border:none" id="sec-fundo">
     <h2>Fundo</h2>
     <p>
       <label for="fundo">Arte de fundo</label><br>
@@ -50,7 +50,7 @@
     </p>
   </section>
 
-  <section id="sec-bordas" hidden>
+  <section style="border:none" id="sec-bordas" hidden>
     <h2>Bordas</h2>
     <p>
       <label for="corTopo">Cor da borda de cima</label><br>
@@ -78,7 +78,7 @@
     </p>
   </section>
 
-  <section id="sec-logos" hidden>
+  <section style="border:none" id="sec-logos" hidden>
     <h2>Logos do topo</h2>
     <p>
       <label for="logoEsquerda">Logo do canto superior esquerdo</label><br>
@@ -114,7 +114,7 @@
     </p>
   </section>
 
-  <section id="sec-titulo" hidden>
+  <section style="border:none" id="sec-titulo" hidden>
     <h2>Título</h2>
     <p><label for="titulo">Texto</label><br><input id="titulo" type="text" value="Campeonato da loja"></p>
     <p><label for="fonte-titulo">Fonte (Fontshare)</label><br>
@@ -138,7 +138,7 @@
         <option value="#ffffff">Branco</option>
       </select></p>
   </section>
-  <section id="sec-info" hidden>
+  <section style="border:none" id="sec-info" hidden>
     <h2>Informação</h2>
     <p><label for="textoEsquerda">Texto</label><br><textarea id="textoEsquerda" rows="4">Sábado, às 14h
 Formato suíço, melhor de 3
@@ -164,7 +164,7 @@ Inscrição na loja ou pelo direct</textarea></p>
         <option value="#ffffff">Branco</option>
       </select></p>
   </section>
-  <section id="sec-destaque" hidden>
+  <section style="border:none" id="sec-destaque" hidden>
     <h2>Destaque</h2>
     <p><label for="textoDireita">Texto</label><br><textarea id="textoDireita" rows="4">Premiação
 para o top 4</textarea></p>
@@ -190,14 +190,14 @@ para o top 4</textarea></p>
       </select></p>
   </section>
   </div>
-  <section style="position:sticky;top:1rem">
+  <section style="border:none;position:sticky;top:1rem">
     <h2>Prévia</h2>
     <canvas id="post" width="540" height="540" style="max-width:100%;height:auto"></canvas>
     <p><button id="baixar" type="button">Baixar PNG 1080×1080</button></p>
   </section>
 </main>
 
-<footer>
+<footer style="border:none">
   <p>Feito por Cello · Recife/PE · CSS com <a href="https://simplecss.org">Simple.css</a></p>
 </footer>
 
