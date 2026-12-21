@@ -351,9 +351,11 @@ function desenhar() {
   const margem = 60;
   const larguraUtil = W - margem * 2;
   const y = H - ALTURA_BAIXO + 8;
-  desenharTexto(valor("textoEsquerda"), margem, y,
+  const deslocInfo = valor("alinhamento-info") === "left" ? 0 : -35;
+  const deslocDestaque = valor("alinhamento-destaque") === "right" ? 0 : 35;
+  desenharTexto(valor("textoEsquerda"), margem + deslocInfo, y,
     larguraUtil * 0.7 - 25, false, "info");
-  desenharTexto(valor("textoDireita"), margem + larguraUtil * 0.7, y,
+  desenharTexto(valor("textoDireita"), margem + larguraUtil * 0.7 + deslocDestaque, y,
     larguraUtil * 0.3, true, "destaque");
 }
 
