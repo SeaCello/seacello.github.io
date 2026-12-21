@@ -57,6 +57,7 @@
         <option value="prata">Prata</option>
         <option value="roxo">Roxo</option>
         <option value="verde">Verde</option>
+        <option value="nenhuma">Sem borda</option>
       </select>
     </p>
     <p>
@@ -68,6 +69,7 @@
         <option value="prata">Prata</option>
         <option value="roxo">Roxo</option>
         <option value="verde">Verde</option>
+        <option value="nenhuma">Sem borda</option>
       </select>
     </p>
   </section>
@@ -128,6 +130,19 @@ para o top 4</textarea>
     <p>
       <label for="corTexto">Cor do texto</label><br>
       <input id="corTexto" type="color" value="#ffffff">
+    </p>
+    <p>
+      <label>
+        <input id="contorno" type="checkbox" checked>
+        Contorno no texto
+      </label>
+    </p>
+    <p>
+      <label for="corContorno">Cor do contorno</label><br>
+      <select id="corContorno">
+        <option value="#000000">Preto</option>
+        <option value="#ffffff">Branco</option>
+      </select>
     </p>
     <p>
       <label for="tamanhoTexto">Tamanho do texto das informações</label><br>
@@ -192,6 +207,7 @@ function conter(img, x, y, w, h) {
 // e deslocado para cima (embaixo) ou para baixo (em cima). O que sobra é a
 // borda, com gradiente do claro para o escuro da mesma cor.
 function bordaCurva(cor, emCima) {
+  if (cor === "nenhuma") return;
   const par = cores[cor] || cores.azul;
   const altura = emCima ? ALTURA_CIMA : ALTURA_BAIXO;
   const g = emCima
@@ -239,6 +255,12 @@ function desenharTexto(texto, x, y, largura, alinhamento, tamanho, negrito) {
   ctx.textAlign = alinhamento;
   ctx.textBaseline = "top";
   quebrar(texto, largura).forEach((linha, i) => {
+    if (document.getElementById("contorno").checked) {
+      ctx.strokeStyle = valor("corContorno");
+      ctx.lineWidth = Math.max(3, tamanho / 9);
+      ctx.lineJoin = "round";
+      ctx.strokeText(linha, x, y + i * tamanho * 1.3);
+    }
     ctx.fillText(linha, x, y + i * tamanho * 1.3);
   });
   ctx.restore();
@@ -286,7 +308,7 @@ ligarArquivo("logoEsquerdaArquivo", "logoEsquerda");
 ligarArquivo("logoDireitaArquivo", "logoDireita");
 
 for (const id of ["fundo", "corTopo", "corBaixo", "logoEsquerda", "logoDireita",
-  "titulo", "textoEsquerda", "textoDireita", "corTexto", "tamanhoTexto"]) {
+  "titulo", "textoEsquerda", "textoDireita", "corTexto", "contorno", "corContorno", "tamanhoTexto"]) {
   document.getElementById(id).addEventListener("input", desenhar);
 }
 
