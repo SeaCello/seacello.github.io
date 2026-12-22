@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Placar de card game</title>
+<link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css">
+<style>
+  .jogadores{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  @media(max-width:700px){.jogadores{grid-template-columns:1fr}}
+  .pontos{font-size:4rem;font-weight:bold;text-align:center;line-height:1.1}
+  .botoes{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}
+  .botoes button{margin:0}
+  .vitorias{text-align:center;font-size:1.4rem}
+  body.overlay{background:transparent;max-width:none;margin:0;padding:0}
+  body.overlay main{padding:0}
+  #overlay{display:none}
+  body.overlay #painel{display:none}
+  body.overlay #overlay{display:flex;justify-content:center;padding-top:1rem;font-family:system-ui,sans-serif}
+  .barra{display:flex;align-items:stretch;background:rgba(20,20,30,.92);color:#fff;border-radius:.6rem;overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+  .lado{padding:.5rem 1.2rem;text-align:center;min-width:11rem}
+  .lado .nome{font-size:1.3rem;font-weight:bold;white-space:nowrap}
+  .lado .deck{font-size:.85rem;opacity:.75;white-space:nowrap}
+  .lado .pts{font-size:2.6rem;font-weight:bold;line-height:1.1}
+  .lado .wins{font-size:1rem;letter-spacing:.3rem}
+  .meio{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:.5rem .9rem;background:rgba(255,255,255,.08);text-align:center}
+  .meio .jogo{font-size:.8rem;text-transform:uppercase;letter-spacing:.15rem;opacity:.8}
+  .meio .rodada{font-size:1rem;font-weight:bold;white-space:nowrap}
+  .meio .relogio{font-size:1.2rem;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<main>
+<div id="overlay"></div>
+<div id="painel">
+<h1>Placar de card game</h1>
+<p>Um ajudante de transmissão no espírito do Tournament Stream Helper, mas para card game: Lorcana, Magic, Pokémon, Yu-Gi-Oh! e o que mais aparecer. Controle aqui, overlay no OBS.</p>
+
+<p>
+<label>Jogo
+<select id="jogo">
+<option value="lorcana">Lorcana (lore, até 20)</option>
+<option value="magic">Magic (vida 20)</option>
+<option value="commander">Commander (vida 40)</option>
+<option value="pokemon">Pokémon (prêmios, 6)</option>
+<option value="yugioh">Yu-Gi-Oh! (8000)</option>
+<option value="generico">Genérico (pontos)</option>
+</select></label>
+<label>Rodada <input id="rodada" type="text" placeholder="Ex.: Rodada 3, Top 8, Final"></label>
+</p>
+
+<div class="jogadores" id="jogadores"></div>
+
+<p class="botoes">
+<button id="trocar" type="button">Trocar lados</button>
+<button id="nova-partida" type="button">Nova partida (zera pontos)</button>
+<button id="novo-match" type="button">Novo match (zera tudo)</button>
+</p>
+
+<h2>Relógio da rodada</h2>
+<p>
+<label>Minutos <input id="minutos" type="number" value="50" min="1" style="width:6rem"></label>
+<button id="relogio-iniciar" type="button">Iniciar</button>
+<button id="relogio-pausar" type="button">Pausar</button>
+<button id="relogio-zerar" type="button">Zerar</button>
+<strong id="relogio" style="font-variant-numeric:tabular-nums">--:--</strong>
+</p>
+
+<h2>Overlay para o OBS</h2>
+<p>Adicione uma fonte de navegador no OBS com o link abaixo, largura 1280 e altura 220. O fundo é transparente. Como o OBS é outro navegador, o overlay lê o estado do próprio link: use o botão para copiar o link já com o placar atual sempre que mudar algo importante, ou abra o overlay numa aba do mesmo navegador do painel para sincronizar ao vivo.</p>
+<p><button id="copiar-overlay" type="button">Copiar link do overlay com o placar atual</button>
+<a id="abrir-overlay" href="?overlay=1" target="_blank" rel="noopener">Abrir overlay neste navegador</a></p>
+<p><small>Feito por Marcello Menezes. <a href="../">Voltar</a></small></p>
+</div>
+</main>
+<script>
+const PRESETS={
+ lorcana:{rotulo:"Lorcana",inicio:0,passos:[1,5],meta:20},
+ magic:{rotulo:"Magic",inicio:20,passos:[1,5],meta:null},
+ commander:{rotulo:"Commander",inicio:40,passos:[1,5,10],meta:null},
+ pokemon:{rotulo:"Pokémon",inicio:6,passos:[1],meta:0},
+ yugioh:{rotulo:"Yu-Gi-Oh!",inicio:8000,passos:[100,500,1000],meta:0},
+ generico:{rotulo:"Card game",inicio:0,passos:[1,5],meta:null}
+};
+const padrao=()=>({jogo:"lorcana",rodada:"",jogadores:[
+ {nome:"Jogador 1",deck:"",pontos:0,vitorias:0},
+ {nome:"Jogador 2",deck:"",pontos:0,vitorias:0}],
+ relogio:{restante:null,rodando:false,fim:null}});
+let estado=padrao();
+const params=new URLSearchParams(location.search);
+const ehOverlay=params.get("overlay")==="1";
+if(params.get("estado")){try{estado=Object.assign(padrao(),JSON.parse(decodeURIComponent(escape(atob(params.get("estado"))))));}catch(e){}}
+else{try{const s=localStorage.getItem("placar-card-game");if(s)estado=Object.assign(padrao(),JSON.parse(s));}catch(e){}}
+function salvar(){try{localStorage.setItem("placar-card-game",JSON.stringify(estado));}catch(e){} desenharOverlay();}
+function restanteAtual(){
+ const r=estado.relogio;
+ if(r.rodando&&r.fim)return Math.max(0,Math.round((r.fim-Date.now())/1000));
+ return r.restante;
+}
+function fmt(s){if(s==null)return"--:--";const m=Math.floor(s/60),ss=s%60;return String(m).padStart(2,"0")+":"+String(ss).padStart(2,"0");}
+function desenharOverlay(){
+ const p=PRESETS[estado.jogo];
+ const lado=j=>`<div class="lado"><div class="nome">${esc(j.nome)||"&nbsp;"}</div><div class="deck">${esc(j.deck)||"&nbsp;"}</div><div class="pts">${j.pontos}</div><div class="wins">${"●".repeat(j.vitorias)}${"○".repeat(Math.max(0,2-j.vitorias))}</div></div>`;
+ document.getElementById("overlay").innerHTML=
+  `<div class="barra">${lado(estado.jogadores[0])}<div class="meio"><div class="jogo">${p.rotulo}</div><div class="rodada">${esc(estado.rodada)||"&nbsp;"}</div><div class="relogio">${fmt(restanteAtual())}</div></div>${lado(estado.jogadores[1])}</div>`;
+ const r=document.getElementById("relogio"); if(r)r.textContent=fmt(restanteAtual());
+}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function desenharPainel(){
+ const p=PRESETS[estado.jogo];
+ document.getElementById("jogo").value=estado.jogo;
+ document.getElementById("rodada").value=estado.rodada;
+ document.getElementById("jogadores").innerHTML=estado.jogadores.map((j,i)=>`
+ <section>
+  <p><label>Nome <input data-campo="nome" data-i="${i}" type="text" value="${esc(j.nome)}"></label>
+  <label>Deck / cores <input data-campo="deck" data-i="${i}" type="text" value="${esc(j.deck)}" placeholder="Ex.: Amber/Steel"></label></p>
+  <div class="pontos">${j.pontos}</div>
+  <p class="botoes">${p.passos.map(v=>`<button type="button" data-pontos="-${v}" data-i="${i}">−${v}</button>`).join("")}
+  ${p.passos.map(v=>`<button type="button" data-pontos="${v}" data-i="${i}">+${v}</button>`).join("")}</p>
+  <p class="vitorias">Vitórias no match: <strong>${j.vitorias}</strong>
+  <button type="button" data-vitoria="-1" data-i="${i}">−</button>
+  <button type="button" data-vitoria="1" data-i="${i}">+</button></p>
+ </section>`).join("");
+ document.querySelectorAll("[data-campo]").forEach(el=>el.addEventListener("input",()=>{
+   estado.jogadores[+el.dataset.i][el.dataset.campo]=el.value;salvar();}));
+ document.querySelectorAll("[data-pontos]").forEach(el=>el.addEventListener("click",()=>{
+   const j=estado.jogadores[+el.dataset.i];j.pontos+=+el.dataset.pontos;salvar();desenharPainel();}));
+ document.querySelectorAll("[data-vitoria]").forEach(el=>el.addEventListener("click",()=>{
+   const j=estado.jogadores[+el.dataset.i];j.vitorias=Math.max(0,j.vitorias+ +el.dataset.vitoria);salvar();desenharPainel();}));
+ desenharOverlay();
+}
+if(ehOverlay){
+ document.body.classList.add("overlay");
+ desenharOverlay();
+ setInterval(desenharOverlay,500);
+ addEventListener("storage",e=>{if(e.key==="placar-card-game"&&e.newValue){estado=Object.assign(padrao(),JSON.parse(e.newValue));desenharOverlay();}});
+}else{
+ desenharPainel();
+ setInterval(desenharOverlay,500);
+ document.getElementById("jogo").addEventListener("change",e=>{
+   estado.jogo=e.target.value;
+   estado.jogadores.forEach(j=>j.pontos=PRESETS[estado.jogo].inicio);
+   salvar();desenharPainel();});
+ document.getElementById("rodada").addEventListener("input",e=>{estado.rodada=e.target.value;salvar();});
+ document.getElementById("trocar").addEventListener("click",()=>{
+   estado.jogadores.reverse();salvar();desenharPainel();});
+ document.getElementById("nova-partida").addEventListener("click",()=>{
+   estado.jogadores.forEach(j=>j.pontos=PRESETS[estado.jogo].inicio);salvar();desenharPainel();});
+ document.getElementById("novo-match").addEventListener("click",()=>{
+   const nomes=estado.jogadores.map(j=>({nome:j.nome,deck:j.deck}));
+   estado=padrao();estado.jogo=document.getElementById("jogo").value;
+   estado.jogadores.forEach((j,i)=>{j.nome=nomes[i].nome;j.deck=nomes[i].deck;j.pontos=PRESETS[estado.jogo].inicio;});
+   salvar();desenharPainel();});
+ document.getElementById("relogio-iniciar").addEventListener("click",()=>{
+   const min=+document.getElementById("minutos").value||50;
+   const atual=restanteAtual();
+   const base=(atual!=null&&atual>0&&!estado.relogio.rodando)?atual:min*60;
+   estado.relogio={restante:base,rodando:true,fim:Date.now()+base*1000};salvar();});
+ document.getElementById("relogio-pausar").addEventListener("click",()=>{
+   estado.relogio={restante:restanteAtual(),rodando:false,fim:null};salvar();});
+ document.getElementById("relogio-zerar").addEventListener("click",()=>{
+   estado.relogio={restante:null,rodando:false,fim:null};salvar();});
+ document.getElementById("copiar-overlay").addEventListener("click",async e=>{
+   const cod=btoa(unescape(encodeURIComponent(JSON.stringify(estado))));
+   const link=location.origin+location.pathname+"?overlay=1&estado="+cod;
+   try{await navigator.clipboard.writeText(link);e.target.textContent="Link copiado";}
+   catch(err){prompt("Copie o link do overlay:",link);}
+   setTimeout(()=>e.target.textContent="Copiar link do overlay com o placar atual",2000);});
+}
+</script>
+</body>
+</html>
